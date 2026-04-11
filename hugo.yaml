@@ -47,7 +47,7 @@ markup:
       xhtml: false
 
 params:
-  author: Nusser Studios
+  author: Nyxeri
   authorimage: ../assets/images/global/author.webp
   og_image: /images/tailbliss-cover.png
   moto: "Super Fast, and Flexible"
@@ -111,16 +111,16 @@ params:
   social_media:
     github:
       enabled: true
-      url: 'https://github.com/nusserstudios'
+      url: 'https://github.com/nyxeri'
     facebook:
-      enabled: true
-      url: 'https://facebook.com/nusserstudios'
+      enabled: false
+      url: 'https://facebook.com/'
     instagram:
-      enabled: true
-      url: 'https://instagram.com/nusserstudios'
+      enabled: false
+      url: 'https://instagram.com/'
     twitter:
-      enabled: true
-      url: 'https://twitter.com/nusserstudios'
+      enabled: false
+      url: 'https://twitter.com/'
     
 
 menu:

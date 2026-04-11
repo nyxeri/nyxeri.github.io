@@ -1,23 +1,15 @@
 name = "TailBliss"
 license = "Apache-2.0"
-licenselink = "https://github.com/nusserstudios/tailbliss/blob/main/LICENSE"
-description = "TailBliss is an Hugo Starter with Tailwind CSS 4.1 and Alpine.js with light and dark modes. Submitted for Hacktoberfest 2022."
+licenselink = "https://github.com/nyxeri/nyxeri.github.io/blob/main/LICENSE"
+description = "Nyxeri's custom blog based on Tailbliss"
+homepage = "https://nyxeri.github.io"
+tags = ["blog", "responsive", "tailwind", "alpinejs", "light", "dark"]
+features = ["blog", "categories", "tags", "light mode", "dark mode"]
+min_hugo_version = "0.148.2"
 
-# The home page of the theme, where the source can be found.
-homepage = "https://github.com/nusserstudios/tailbliss"
-
-# If you have a running demo of the theme.
-demosite = "https://tailbliss.netlify.app/"
-
-tags = ["blog", "tailwind", "tailwindcss", "dark", "light", "responsive", "minimal", "portfolio", "company", "gallery", "personal" ]
-features = ["blog", "categories", "webp", "tailwind3", "alpinejs"]
-
-min_version = "0.148.2buil"
-
-# If the theme has a single author
 [author]
-    name = "Jeremy Nusser"
-    homepage = "https://nusserstudios.com"
+name = "Nyxeri"
+homepage = "https://github.com/nyxeri"
 
 # If porting an existing theme
 [original]

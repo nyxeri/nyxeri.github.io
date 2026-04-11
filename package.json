@@ -29,7 +29,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nusserstudios/tailbliss.git"
+    "url": "git+https://github.com/nyxeri/nyxeri.github.io.git"
   },
   "keywords": [
     "hugo",
@@ -44,15 +44,10 @@
     "categories",
     "tags"
   ],
-  "author": "NusserStudios",
+  "author": "Nyxeri",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/nusserstudios/tailbliss/issues"
+    "url": "https://github.com/nyxeri/nyxeri.github.io/issues"
   },
-  "homepage": "https://github.com/nusserstudios/tailbliss",
-  "pnpm": {
-    "overrides": {
-      "tar": ">=7.5.2"
-    }
-  }
+  "homepage": "https://nyxeri.github.io"
 }
