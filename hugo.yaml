@@ -110,7 +110,7 @@ params:
 
   social_media:
     github:
-      enabled: true
+      enabled: false
       url: 'https://github.com/nyxeri'
     facebook:
       enabled: false
