@@ -1,90 +1,41 @@
-{{ define "main" }}
-<main>
-    <div class="bg-gray-200 dark:bg-gray-900">
-        <div class="px-4 py-8 mx-auto max-w-screen-xl">
-            <div class="grid gap-8 items-center mb-8 sm:mb-0 lg:gap-12 lg:grid-cols-12">
-                <div class="col-span-6 px-4 text-center sm:mb-6 lg:text-left lg:mb-0">
-                    <h1 class="mb-2 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl xl:text-6xl dark:text-white">
-                        {{ .Site.Title }}
+<!DOCTYPE html>
+<html lang="{{ .Language.Lang }}">
+<head>
+    {{ partial "head.html" . }}
+    <title>Ping-Pong Parachute Simulator | {{ .Site.Title }}</title>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 h-screen overflow-hidden">
+    <main class="w-full h-screen p-4 sm:p-6 lg:p-8 flex flex-col bg-gray-50 dark:bg-gray-950">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 flex-grow overflow-hidden h-full">
+            
+            <!-- Left Pane: Header, Description, Rocket Image -->
+            <div class="col-span-1 flex flex-col h-full bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="flex-grow overflow-y-auto pr-2 pb-4">
+                    <h1 class="text-3xl font-black tracking-tight text-gray-900 dark:text-white mb-4 leading-tight">
+                        🚀 Ping-Pong Parachute 🪂
                     </h1>
-                    <h2 class="pb-2 text-3xl font-light text-gray-800 dark:text-gray-300 md:text-4xl">
-                        {{ .Site.Params.Moto }}
-                    </h2>
-                    <p class="mx-auto mb-6 max-w-xl font-normal text-gray-900 lg:mx-0 xl:mb-2 md:text-lg xl:text-xl dark:text-gray-50">
-                        {{ .Site.Params.Description}}
-                    </p>
-                </div>
-                <div class="col-span-6">
-                    <div class="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-lg hero-container">
-                        {{/* Use Hugo's image processing for optimized responsive images */}}
-                        {{ $heroImage := resources.Get "images/global/rocket.png" }}
-                        {{ if $heroImage }}
-                            {{ $heroWebP := $heroImage.Resize "576x576 webp q85" }}
-                            {{ $heroWebPSmall := $heroImage.Resize "320x320 webp q85" }}
-                            <img 
-                                src="{{ $heroWebP.RelPermalink }}" 
-                                srcset="{{ $heroWebPSmall.RelPermalink }} 320w, {{ $heroWebP.RelPermalink }} 576w"
-                                sizes="(max-width: 640px) 320px, 576px"
-                                alt="Nyxeri Hero" 
-                                class="overflow-hidden mx-auto rounded-2xl shadow-xl hero-image"
-                                width="576" 
-                                height="576"
-                                loading="eager"
-                                fetchpriority="high" />
-                        {{ else }}
-                            {{/* Fallback to static image */}}
-                            <img 
-                                src="/images/rocket.png" 
-                                alt="Nyxeri Hero" 
-                                class="overflow-hidden mx-auto rounded-2xl shadow-xl hero-image"
-                                width="576" 
-                                height="576"
-                                loading="eager"
-                                fetchpriority="high" />
-                        {{ end }}
+                    <div class="text-base text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert">
+                        <p>I've been working on the Science Olympiad recently, and this interactive simulator models the physics of a water rocket deploying a ping-pong parachute payload!</p>
+                        <p>Try adjusting the parameters to see if you can maximize your hang time.</p>
                     </div>
                 </div>
+                
+                <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800 flex justify-center items-end shrink-0">
+                    {{ $rocketImage := resources.Get "images/global/rocket.png" }}
+                    {{ if $rocketImage }}
+                        <img src="{{ $rocketImage.RelPermalink }}" alt="Rocket Icon" class="w-32 h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300" />
+                    {{ end }}
+                </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Simulator section -->
-    <div class="relative my-4">
-        <div class="lg:mx-auto lg:grid lg:max-w-7xl lg:grid-cols-2 lg:items-start lg:gap-24 lg:px-8">
-            <div class="relative sm:py-8 lg:py-0">
-                <div aria-hidden="true" class="hidden sm:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-screen">
-                    <div class="absolute inset-y-0 right-1/2 w-full bg-gray-50 rounded-r-3xl dark:bg-gray-900/10 lg:right-72"></div><svg class="absolute top-8 left-1/2 -ml-3 lg:-right-8 lg:left-auto lg:top-12" width="404" height="392" fill="none" viewBox="0 0 404 392" loading="lazy">
-                        <defs>
-                            <pattern id="02f20b47-fd69-4224-a62a-4c9de5c763f7" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                                <rect x="0" y="0" width="4" height="4" class="text-gray-200 dark:text-gray-900/60" fill="currentcolor"></rect>
-                            </pattern>
-                        </defs>
-                        <rect width="404" height="392" fill="url(#02f20b47-fd69-4224-a62a-4c9de5c763f7)"></rect>
-                    </svg>
-                </div>
-                <div class="relative px-4 py-6 mx-auto w-full h-auto sm:max-w-3xl sm:px-6 lg:px-0 lg:py-20">
-                    <div class="overflow-hidden rounded-2xl shadow-xl">
-                        {{ $p1image := resources.Get .Site.Params.P1.Image }}
-                        {{ with $p1image }}
-                        {{ with .Resize "600x600 webp q85" }}
-                        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" class="w-full h-auto" alt="P1" loading="lazy" />
-                        {{ end }}
-                        {{ end }}
-                    </div>
+            <!-- Center Right Pane: Simulator -->
+            <div class="col-span-1 lg:col-span-3 h-full overflow-hidden flex flex-col">
+                <div class="bg-gray-900 rounded-xl shadow-xl overflow-y-auto flex-grow flex w-full">
+                    {{ partial "shortcodes/simulator.html" . }}
                 </div>
             </div>
-            <div class="relative px-4 mx-auto max-w-md sm:max-w-3xl sm:px-6 lg:px-0">
-                <div class="md:pt-12 sm:pt-6 lg:pt-20">
-                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50 sm:text-4xl">
-                        {{ .Site.Params.P1.Heading }}
-                    </h2>
-                    <div class="mt-6">
-                        {{ .Content }}
-                        {{ partial "shortcodes/simulator.html" . }}
-                    </div>
-                </div>
-            </div>
+            
         </div>
-    </div>
-</main>
-{{ end }}
+    </main>
+</body>
+</html>
