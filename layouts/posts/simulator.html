@@ -1,0 +1,33 @@
+{{ define "main" }}
+<main class="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start h-full">
+        
+        <!-- Left Pane: Header, Description, Rocket Image -->
+        <div class="col-span-1 lg:col-span-1 flex flex-col h-full bg-white dark:bg-gray-900 rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-800">
+            <div class="flex-grow">
+                <h1 class="text-3xl font-black tracking-tight text-gray-900 dark:text-white mb-6 leading-tight">
+                    🚀 {{ .Title }} 🪂
+                </h1>
+                <div class="text-lg text-gray-600 dark:text-gray-300 prose prose-lg dark:prose-invert">
+                    {{ .Content }}
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 flex justify-center pb-4">
+                {{ $rocketImage := resources.Get "images/pages/tailbliss-rocket-indigo.png" }}
+                {{ if $rocketImage }}
+                    <img src="{{ $rocketImage.RelPermalink }}" alt="Rocket Icon" class="w-48 h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300" />
+                {{ end }}
+            </div>
+        </div>
+
+        <!-- Center Right Pane: Simulator -->
+        <div class="col-span-1 lg:col-span-3 h-full">
+            <div class="bg-gray-900 rounded-xl shadow-xl overflow-hidden h-full">
+                {{ partial "shortcodes/simulator.html" . }}
+            </div>
+        </div>
+        
+    </div>
+</main>
+{{ end }}
