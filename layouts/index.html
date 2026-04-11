@@ -79,21 +79,9 @@
                     <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-50 sm:text-4xl">
                         {{ .Site.Params.P1.Heading }}
                     </h2>
-                    <div class="mt-6 text-gray-900 dark:text-white">
-                        <div class="mt-6 space-y-6 text-gray-900 dark:text-white">
-                            {{ range .Site.Params.P1.Content }}
-                            <p class="text-lg text-gray-900 dark:text-white">
-                                {{ .text }}
-                            </p>
-                            {{ end }}
-                            {{ if .Site.Params.P1.link }}
-                            <div class="mt-8">
-                                <a href="{{ .Site.Params.P1.link.url }}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700">
-                                    {{ .Site.Params.P1.link.text }}
-                                </a>
-                            </div>
-                            {{ end }}
-                        </div>
+                    <div class="mt-6">
+                        {{ .Content }}
+                        {{ partial "shortcodes/simulator.html" . }}
                     </div>
                 </div>
             </div>
