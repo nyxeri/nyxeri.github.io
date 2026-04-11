@@ -63,10 +63,10 @@
                     </div>
 
                     <!-- Rocket diagram -->
-                    <div class="flex justify-center items-center pt-2 pb-2">
+                    <div class="flex justify-center items-end flex-grow pt-2 pb-2">
                         {{ $rocketImage := resources.Get "images/global/rocket.png" }}
                         {{ if $rocketImage }}
-                            <img src="{{ $rocketImage.RelPermalink }}" alt="Water Rocket Diagram" class="w-28 h-auto drop-shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-300" />
+                            <img src="{{ $rocketImage.RelPermalink }}" alt="Water Rocket Diagram" class="w-full max-w-[160px] h-auto drop-shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-300" />
                         {{ end }}
                     </div>
 
@@ -74,7 +74,7 @@
             </div>
 
             <!-- Right Pane: Simulator (fills remaining space, no scroll) -->
-            <div class="flex-1 min-w-0 h-full overflow-hidden rounded-xl">
+            <div class="flex-1 min-w-0 min-h-0 h-full overflow-hidden rounded-xl flex flex-col">
                 {{ partial "shortcodes/simulator.html" . }}
             </div>
 
