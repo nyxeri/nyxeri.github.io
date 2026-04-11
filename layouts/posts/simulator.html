@@ -14,7 +14,7 @@
             </div>
             
             <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-800 flex justify-center pb-4">
-                {{ $rocketImage := resources.Get "images/pages/tailbliss-rocket-indigo.png" }}
+                {{ $rocketImage := resources.Get "images/global/rocket.png" }}
                 {{ if $rocketImage }}
                     <img src="{{ $rocketImage.RelPermalink }}" alt="Rocket Icon" class="w-48 h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300" />
                 {{ end }}
