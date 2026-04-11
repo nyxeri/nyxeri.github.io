@@ -24,12 +24,23 @@ I've been working on the science Olympiad recently, and this interactive simulat
     border-radius: 12px;
     margin-top: 2rem;
     margin-bottom: 2rem;
+    /* Break out of prose container */
+    width: 90vw;
+    max-width: 1200px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
 }
 .parachute-sim-wrapper .sim-container {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 20px;
     width: 100%;
+}
+@media (max-width: 768px) {
+    .parachute-sim-wrapper .sim-container {
+        flex-wrap: wrap;
+    }
 }
 .parachute-sim-wrapper .simulator-panel {
     background-color: #2d3748;
