@@ -4,37 +4,80 @@
     {{ partial "head.html" . }}
     <title>Ping-Pong Parachute Simulator | {{ .Site.Title }}</title>
 </head>
-<body class="bg-gray-50 dark:bg-gray-950 h-screen overflow-hidden">
-    <main class="w-full h-screen p-4 sm:p-6 lg:p-8 flex flex-col bg-gray-50 dark:bg-gray-950">
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 flex-grow overflow-hidden h-full">
-            
-            <!-- Left Pane: Header, Description, Rocket Image -->
-            <div class="col-span-1 flex flex-col h-full bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-800 overflow-hidden">
-                <div class="flex-grow overflow-y-auto pr-2">
-                    <h1 class="text-3xl font-black tracking-tight text-gray-900 dark:text-white mb-4 leading-tight">
-                        🚀 Ping-Pong Parachute 🪂
-                    </h1>
-                    <div class="text-base text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert mb-8">
-                        <p>I've been working on the Science Olympiad recently, and this interactive simulator models the physics of a water rocket deploying a ping-pong parachute payload!</p>
-                        <p>Try adjusting the parameters to see if you can maximize your hang time.</p>
+<body class="bg-gray-950 h-screen overflow-hidden">
+    <main class="w-full h-screen p-4 sm:p-5 flex flex-col">
+        <div class="flex gap-4 flex-grow overflow-hidden h-full min-h-0">
+
+            <!-- Left Pane: Olympiad Info + Rocket Diagram (hidden on mobile) -->
+            <div class="hidden md:flex w-64 flex-shrink-0 flex-col bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+                <div class="flex-grow overflow-y-auto p-5 flex flex-col gap-4">
+
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-500/15 border border-blue-400/25 rounded-full text-xs text-blue-300 font-semibold tracking-wide w-fit">
+                        🏆 Science Olympiad 2026
                     </div>
-                    
-                    <div class="flex justify-center items-center pb-8">
+
+                    <!-- Title -->
+                    <h1 class="text-xl font-black tracking-tight text-white leading-tight">
+                        Ping-Pong Parachute Simulator
+                    </h1>
+
+                    <!-- Event description -->
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Teams build a pressurized water-bottle rocket that launches a <span class="text-white font-medium">ping-pong ball payload</span> as high as possible, then deploys a parachute to maximize its hang time before landing.
+                    </p>
+
+                    <div class="border-t border-gray-700/50"></div>
+
+                    <!-- Objectives -->
+                    <div>
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2.5">Objectives</p>
+                        <ul class="flex flex-col gap-2">
+                            <li class="flex items-start gap-2 text-sm text-gray-300">
+                                <span class="text-green-400 font-bold mt-0.5 flex-shrink-0">↑</span>
+                                <span>Maximize <strong class="text-white">altitude</strong> via water-pressure thrust</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-300">
+                                <span class="text-blue-400 mt-0.5 flex-shrink-0">🪂</span>
+                                <span>Maximize <strong class="text-white">hang time</strong> with parachute drag</span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-300">
+                                <span class="text-yellow-400 font-bold mt-0.5 flex-shrink-0">⚠</span>
+                                <span>Indoors: stay under the <strong class="text-white">~20 ft ceiling</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-300">
+                                <span class="text-purple-400 mt-0.5 flex-shrink-0">⚗</span>
+                                <span>Balance pressure, water volume &amp; chute size</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-gray-700/50"></div>
+
+                    <!-- How it works -->
+                    <div>
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2.5">How It Works</p>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Pressurized air expels water through the nozzle, generating thrust. At apogee the payload separates and drifts down under its chute. Tune the three parameters to find the winning combo!
+                        </p>
+                    </div>
+
+                    <!-- Rocket diagram -->
+                    <div class="flex justify-center items-center pt-2 pb-2">
                         {{ $rocketImage := resources.Get "images/global/rocket.png" }}
                         {{ if $rocketImage }}
-                            <img src="{{ $rocketImage.RelPermalink }}" alt="Rocket Icon" class="w-40 h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300" />
+                            <img src="{{ $rocketImage.RelPermalink }}" alt="Water Rocket Diagram" class="w-28 h-auto drop-shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-300" />
                         {{ end }}
                     </div>
+
                 </div>
             </div>
 
-            <!-- Center Right Pane: Simulator -->
-            <div class="col-span-1 lg:col-span-3 h-full overflow-hidden flex flex-col">
-                <div class="bg-gray-900 rounded-xl shadow-xl overflow-y-auto flex-grow flex w-full">
-                    {{ partial "shortcodes/simulator.html" . }}
-                </div>
+            <!-- Right Pane: Simulator (fills remaining space, no scroll) -->
+            <div class="flex-1 min-w-0 h-full overflow-hidden rounded-xl">
+                {{ partial "shortcodes/simulator.html" . }}
             </div>
-            
+
         </div>
     </main>
 </body>
