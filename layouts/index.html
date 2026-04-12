@@ -4,12 +4,13 @@
     {{ partial "head.html" . }}
     <title>Ping-Pong Parachute Simulator | {{ .Site.Title }}</title>
 </head>
-<body class="bg-gray-950 h-screen overflow-hidden">
-    <main class="w-full h-screen p-4 sm:p-5 flex flex-col">
-        <div class="flex gap-4 flex-grow overflow-hidden h-full min-h-0">
+<!-- Desktop: fixed viewport, no scroll. Mobile: natural page scroll -->
+<body class="bg-gray-950 md:h-screen md:overflow-hidden">
+    <main class="w-full p-4 sm:p-5 flex flex-col md:h-screen">
+        <div class="flex gap-4 flex-grow min-h-0 md:overflow-hidden md:h-full">
 
-            <!-- Left Pane: Olympiad Info + Rocket Diagram (hidden on mobile) -->
-            <div class="hidden md:flex w-64 flex-shrink-0 flex-col bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+            <!-- Left Pane: Olympiad Info (hidden on mobile, shown md+) -->
+            <div class="hidden md:flex w-80 flex-shrink-0 flex-col bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
                 <div class="flex-grow overflow-y-auto p-5 flex flex-col gap-4">
 
                     <!-- Badge -->
@@ -17,37 +18,45 @@
                         🏆 Science Olympiad 2026
                     </div>
 
-                    <!-- Title -->
-                    <h1 class="text-xl font-black tracking-tight text-white leading-tight">
-                        Ping-Pong Parachute Simulator
-                    </h1>
+                    <!-- "We" intro -->
+                    <div>
+                        <h1 class="text-xl font-black tracking-tight text-white leading-tight mb-2">
+                            Ping-Pong Parachute Simulator
+                        </h1>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            We're competing in the <span class="text-white font-medium">Ping-Pong Parachute</span> event — building a pressurized water-bottle rocket to launch a ping-pong ball payload as high as possible, then bringing it back down slowly under a parachute to maximize our hang time. Use this simulator to dial in our parameters before competition day!
+                        </p>
+                    </div>
 
-                    <!-- Event description -->
-                    <p class="text-sm text-gray-400 leading-relaxed">
-                        Teams build a pressurized water-bottle rocket that launches a <span class="text-white font-medium">ping-pong ball payload</span> as high as possible, then deploys a parachute to maximize its hang time before landing.
-                    </p>
+                    <!-- Rocket diagram — prominent, full-width -->
+                    <div class="flex justify-center items-center py-2">
+                        {{ $rocketImage := resources.Get "images/global/rocket.png" }}
+                        {{ if $rocketImage }}
+                            <img src="{{ $rocketImage.RelPermalink }}" alt="Water Rocket Diagram" class="w-full max-w-[180px] h-auto drop-shadow-2xl" />
+                        {{ end }}
+                    </div>
 
                     <div class="border-t border-gray-700/50"></div>
 
                     <!-- Objectives -->
                     <div>
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2.5">Objectives</p>
-                        <ul class="flex flex-col gap-2">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Our Goals</p>
+                        <ul class="flex flex-col gap-2.5">
                             <li class="flex items-start gap-2 text-sm text-gray-300">
                                 <span class="text-green-400 font-bold mt-0.5 flex-shrink-0">↑</span>
-                                <span>Maximize <strong class="text-white">altitude</strong> via water-pressure thrust</span>
+                                <span>Reach <strong class="text-white">maximum altitude</strong> with water-pressure thrust</span>
                             </li>
                             <li class="flex items-start gap-2 text-sm text-gray-300">
                                 <span class="text-blue-400 mt-0.5 flex-shrink-0">🪂</span>
-                                <span>Maximize <strong class="text-white">hang time</strong> with parachute drag</span>
+                                <span>Keep our ping-pong ball aloft as <strong class="text-white">long as possible</strong></span>
                             </li>
                             <li class="flex items-start gap-2 text-sm text-gray-300">
                                 <span class="text-yellow-400 font-bold mt-0.5 flex-shrink-0">⚠</span>
-                                <span>Indoors: stay under the <strong class="text-white">~20 ft ceiling</strong></span>
+                                <span>Indoors: stay <strong class="text-white">under the ~20 ft ceiling</strong> or we get penalized</span>
                             </li>
                             <li class="flex items-start gap-2 text-sm text-gray-300">
                                 <span class="text-purple-400 mt-0.5 flex-shrink-0">⚗</span>
-                                <span>Balance pressure, water volume &amp; chute size</span>
+                                <span>Find the perfect mix of <strong class="text-white">pressure, water &amp; chute size</strong></span>
                             </li>
                         </ul>
                     </div>
@@ -56,25 +65,17 @@
 
                     <!-- How it works -->
                     <div>
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2.5">How It Works</p>
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2.5">How Our Rocket Works</p>
                         <p class="text-sm text-gray-400 leading-relaxed">
-                            Pressurized air expels water through the nozzle, generating thrust. At apogee the payload separates and drifts down under its chute. Tune the three parameters to find the winning combo!
+                            Pressurized air expels water through the nozzle, generating thrust that lifts our rocket. At apogee, our ping-pong ball separates and drifts down under the parachute. We tune pressure, water volume, and chute size to get the best hang time before competition.
                         </p>
-                    </div>
-
-                    <!-- Rocket diagram -->
-                    <div class="flex justify-center items-end flex-grow pt-2 pb-2">
-                        {{ $rocketImage := resources.Get "images/global/rocket.png" }}
-                        {{ if $rocketImage }}
-                            <img src="{{ $rocketImage.RelPermalink }}" alt="Water Rocket Diagram" class="w-full max-w-[160px] h-auto drop-shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-300" />
-                        {{ end }}
                     </div>
 
                 </div>
             </div>
 
-            <!-- Right Pane: Simulator (fills remaining space, no scroll) -->
-            <div class="flex-1 min-w-0 min-h-0 h-full overflow-hidden rounded-xl flex flex-col">
+            <!-- Right Pane: Simulator -->
+            <div class="flex-1 min-w-0 min-h-0 md:h-full overflow-hidden rounded-xl flex flex-col">
                 {{ partial "shortcodes/simulator.html" . }}
             </div>
 
