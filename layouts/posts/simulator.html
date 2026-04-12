@@ -1,36 +1,10 @@
 {{ define "main" }}
-<main class="w-full h-screen p-4 sm:p-6 lg:p-8 flex flex-col bg-gray-50 dark:bg-gray-950">
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 flex-grow overflow-hidden h-full">
-        
-        <!-- Left Pane: Header, Description, Rocket Image -->
-        <div class="col-span-1 flex flex-col h-full bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-800 overflow-hidden">
-            <div class="flex-grow overflow-y-auto pr-2">
-                <a href="/" class="inline-flex items-center text-sm font-semibold text-primary-600 hover:text-primary-500 mb-6 transition-colors">
-                    &larr; Back to Home
-                </a>
-                <h1 class="text-3xl font-black tracking-tight text-gray-900 dark:text-white mb-4 leading-tight">
-                    🚀 {{ .Title }} 🪂
-                </h1>
-                <div class="text-base text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert mb-8">
-                    {{ .Content }}
-                </div>
-
-                <div class="flex justify-center items-center pb-8">
-                    {{ $rocketImage := resources.Get "images/global/rocket.png" }}
-                    {{ if $rocketImage }}
-                        <img src="{{ $rocketImage.RelPermalink }}" alt="Rocket Icon" class="w-40 h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300" />
-                    {{ end }}
-                </div>
-            </div>
-        </div>
-
-        <!-- Center Right Pane: Simulator -->
-        <div class="col-span-1 lg:col-span-3 h-full overflow-hidden flex flex-col">
-            <div class="bg-gray-900 rounded-xl shadow-xl overflow-y-auto flex-grow flex w-full">
-                {{ partial "shortcodes/simulator.html" . }}
-            </div>
-        </div>
-        
+<meta http-equiv="refresh" content="0; url=/">
+<main class="min-h-screen bg-gray-950 flex items-center justify-center">
+    <div class="text-center">
+        <div class="text-4xl mb-4">🚀</div>
+        <p class="text-gray-400 text-sm">Taking you to the simulator…</p>
+        <a href="/" class="mt-4 inline-block text-blue-400 hover:text-blue-300 text-sm underline">Click here if you're not redirected</a>
     </div>
 </main>
 {{ end }}
