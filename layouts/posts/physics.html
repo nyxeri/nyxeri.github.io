@@ -174,6 +174,146 @@
             </div>
         </section>
 
+        <!-- ══ SECTION 1b: Formula Derivation ═════════════════════════════ -->
+        <section>
+            <h2 class="text-2xl font-black text-white mb-1">🧬 Where Did That Formula Come From?</h2>
+            <p class="text-gray-400 mb-6 text-sm">It's not a magic spell someone memorised — it's just two physics ideas colliding. Here's the birth story, step by step.</p>
+
+            <div class="flex flex-col gap-4">
+
+                <!-- Step 1: Newton's 2nd Law -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-yellow-500/20 border border-yellow-400/40 flex items-center justify-center text-yellow-300 font-black text-sm flex-shrink-0">1</div>
+                        <div>
+                            <div class="font-bold text-white">Newton's 2nd Law — the foundation</div>
+                            <div class="text-xs text-gray-500">Isaac Newton, 1687</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-950 rounded-lg p-4 font-mono text-center text-xl font-black mb-3">
+                        <span class="text-white">F</span>
+                        <span class="text-gray-400"> = </span>
+                        <span class="text-red-300">m</span>
+                        <span class="text-gray-400"> × </span>
+                        <span class="text-orange-300">a</span>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        Force = mass × acceleration. If the net force on something is zero, acceleration is zero — meaning <strong class="text-white">constant speed</strong>. That's exactly what terminal velocity is: the moment the net force hits zero and the speed stops changing.
+                    </div>
+                </div>
+
+                <!-- Step 2: Two forces -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300 font-black text-sm flex-shrink-0">2</div>
+                        <div>
+                            <div class="font-bold text-white">Two forces act on the falling payload</div>
+                            <div class="text-xs text-gray-500">Gravity (always down) vs Drag (always opposing motion)</div>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3 mb-3">
+                        <div class="bg-gray-950 rounded-lg p-4 text-center">
+                            <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">↓ Gravity (pulling down)</div>
+                            <div class="font-mono text-lg font-black">
+                                <span class="text-orange-300">F<sub>g</sub></span>
+                                <span class="text-gray-400"> = </span>
+                                <span class="text-red-300">m</span>
+                                <span class="text-gray-400"> × </span>
+                                <span class="text-orange-300">g</span>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-2">mass × 9.81 — always constant</div>
+                        </div>
+                        <div class="bg-gray-950 rounded-lg p-4 text-center">
+                            <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">↑ Drag (pushing up)</div>
+                            <div class="font-mono text-lg font-black">
+                                <span class="text-blue-300">F<sub>d</sub></span>
+                                <span class="text-gray-400"> = ½ · </span>
+                                <span class="text-blue-200">ρ</span>
+                                <span class="text-gray-400"> · </span>
+                                <span class="text-green-300">v²</span>
+                                <span class="text-gray-400"> · </span>
+                                <span class="text-purple-300">C<sub>d</sub></span>
+                                <span class="text-gray-400"> · </span>
+                                <span class="text-yellow-300">A</span>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-2">grows as the object falls faster</div>
+                        </div>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        The drag equation comes from fluid dynamics — Bernoulli and Euler in the 1700s, refined by wind tunnel experiments. The key insight: drag scales with <strong class="text-white">v²</strong>. Go twice as fast → four times the drag. So drag keeps growing until it catches up to gravity.
+                    </div>
+                </div>
+
+                <!-- Step 3: Set equal -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-green-500/20 border border-green-400/40 flex items-center justify-center text-green-300 font-black text-sm flex-shrink-0">3</div>
+                        <div>
+                            <div class="font-bold text-white">At terminal velocity — set them equal</div>
+                            <div class="text-xs text-gray-500">Net force = 0 means gravity = drag exactly</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-950 rounded-lg p-4 font-mono text-center mb-3">
+                        <div class="text-lg font-black mb-1">
+                            <span class="text-orange-300">m · g</span>
+                            <span class="text-white text-xl"> = </span>
+                            <span class="text-blue-300">½ · ρ · v² · C<sub>d</sub> · A</span>
+                        </div>
+                        <div class="text-xs text-gray-500">"gravity pulling down" = "drag pushing up" → no acceleration → terminal velocity!</div>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        This is the moment drag "catches up." Before this point, gravity wins and the object accelerates. After this, if it somehow went faster, drag would win and slow it back down. Terminal velocity is the <strong class="text-white">stable balance point</strong> — like a seesaw perfectly level.
+                    </div>
+                </div>
+
+                <!-- Step 4: Algebra -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300 font-black text-sm flex-shrink-0">4</div>
+                        <div>
+                            <div class="font-bold text-white">Solve for v — just algebra from here</div>
+                            <div class="text-xs text-gray-500">Rearrange the equation to isolate v</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-950 rounded-lg p-5 font-mono text-sm mb-3 flex flex-col gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-gray-600 w-32 flex-shrink-0 text-xs">start with:</span>
+                            <span><span class="text-orange-300">m·g</span> <span class="text-gray-400">= ½·</span><span class="text-blue-300">ρ·v²·C<sub>d</sub>·A</span></span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-gray-600 w-32 flex-shrink-0 text-xs">divide both sides:</span>
+                            <span><span class="text-white">v²</span> <span class="text-gray-400">= </span><span class="text-white">2·m·g / (ρ·C<sub>d</sub>·A)</span></span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-gray-600 w-32 flex-shrink-0 text-xs">square root both sides:</span>
+                            <span><span class="text-green-300 font-black">v<sub>t</sub></span> <span class="text-gray-400">= </span><span class="text-green-300 font-black">√( 2·m·g / ρ·C<sub>d</sub>·A )</span></span>
+                        </div>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        The √ (square root) appears because we had v² and needed v. We "undo" the squaring by taking the square root of both sides — both sides stay equal, and now we have our formula. That's all it is.
+                    </div>
+                </div>
+
+                <!-- Lineage banner -->
+                <div class="bg-yellow-500/5 border border-yellow-400/20 rounded-xl p-5">
+                    <div class="text-yellow-300 font-bold text-sm mb-3">📜 The full family tree of this formula:</div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                        <span class="bg-yellow-500/10 text-yellow-200 px-3 py-1.5 rounded-lg border border-yellow-500/20 text-center">Newton's 2nd Law<br><span class="text-gray-500">F = ma, 1687</span></span>
+                        <span class="text-gray-600">+</span>
+                        <span class="bg-blue-500/10 text-blue-200 px-3 py-1.5 rounded-lg border border-blue-500/20 text-center">Drag Equation<br><span class="text-gray-500">Bernoulli/Euler, ~1700s</span></span>
+                        <span class="text-gray-500">→</span>
+                        <span class="bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg border border-gray-600 text-center">Set equal<br><span class="text-gray-500">mg = ½ρv²CdA</span></span>
+                        <span class="text-gray-500">→</span>
+                        <span class="bg-green-500/10 text-green-200 px-3 py-1.5 rounded-lg border border-green-500/20 text-center">Solve for v<br><span class="text-gray-500">just algebra</span></span>
+                        <span class="text-gray-500">→</span>
+                        <span class="bg-green-500/15 text-green-300 px-3 py-1.5 rounded-lg border border-green-400/30 font-black text-center">v<sub>t</sub> = √(2mg/ρCdA)<br><span class="text-gray-500 font-normal">our formula!</span></span>
+                    </div>
+                    <div class="text-gray-500 text-xs mt-3">It's not a named theorem — it's an engineering formula derived from two foundational laws. Any time two forces balance and you solve for the speed, you get this.</div>
+                </div>
+
+            </div>
+        </section>
+
         <!-- ══ SECTION 2: Calculator ════════════════════════════════════ -->
         <section>
             <h2 class="text-2xl font-black text-white mb-1">🎛️ Launch Calculator</h2>

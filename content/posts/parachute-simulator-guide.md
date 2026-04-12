@@ -341,14 +341,6 @@ This is where all five tools from the toolbox combine into one equation.
 
 When something falls with a parachute, it eventually reaches a **terminal velocity** — a speed where air drag exactly cancels gravity. It stops speeding up and just... floats down at a steady rate.
 
-This happens when:
-```
-Gravity force (down) = Drag force (up)
-     m × g          = ½ × ρ × v² × Cd × A
-```
-
-Solve for `v`:
-
 ```
          ┌─────────────────┐
          │  2 × m × g      │
@@ -356,6 +348,66 @@ v_t  =  √│ ─────────────── │
          │  ρ × Cd × A     │
          └─────────────────┘
 ```
+
+<details>
+<summary>🧬 <strong>Where did this formula come from? (Birth story!)</strong></summary>
+
+It's not a named theorem — it's just two physics ideas bumping into each other. Here's how it was born:
+
+**Step 1 — Newton's 2nd Law (1687)**
+
+Isaac Newton said: *Force = mass × acceleration* (`F = m × a`).
+
+If net force on something is **zero**, then acceleration is zero — meaning **constant speed**. Terminal velocity is exactly that: the moment acceleration stops.
+
+**Step 2 — Two forces are fighting**
+
+When your ball falls, two forces act on it in opposite directions:
+
+```
+↓  Gravity (always the same):    F_gravity = m × g
+↑  Drag (grows as speed grows):  F_drag    = ½ × ρ × v² × Cd × A
+```
+
+Drag gets bigger as speed increases (because of that v² — double the speed → four times the drag). So drag keeps catching up.
+
+**Step 3 — At terminal velocity, they tie**
+
+The exact moment drag equals gravity, acceleration hits zero. So set them equal:
+
+```
+m × g  =  ½ × ρ × v² × Cd × A
+```
+
+**Step 4 — Solve for v (pure algebra)**
+
+Divide both sides by `½ × ρ × Cd × A`:
+
+```
+v²  =  2 × m × g  /  (ρ × Cd × A)
+```
+
+Take the square root of both sides (to go from v² to v):
+
+```
+v_t  =  √( 2 × m × g / ρ × Cd × A )   ← there it is! 🎉
+```
+
+**The family tree:**
+
+```
+Newton's 2nd Law (F = ma, 1687)
+    +
+Drag Equation (Bernoulli/Euler, ~1700s, confirmed by wind tunnels)
+    ↓
+Set gravity = drag, solve for v
+    ↓
+v_t = √( 2mg / ρ·Cd·A )
+```
+
+It's not a theorem. It's just "what speed makes the two forces balance?" — answered with algebra. Any engineer or physicist would derive it the same way every time. 🔬
+
+</details>
 
 Don't panic! Let's decode each symbol:
 
