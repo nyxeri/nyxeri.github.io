@@ -1,48 +1,30 @@
 {{define "main"}}
 <style>
-/* ── Slider track styling (works across Chrome/Safari/Firefox) ───── */
+/* ── Slider track styling (Chrome/Safari/Firefox) ─────────────────── */
 .phy-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 10px;
-    border-radius: 5px;
-    outline: none;
-    cursor: pointer;
-    background: #374151; /* gray-700 base track */
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 10px; border-radius: 5px; outline: none; cursor: pointer;
+    background: #374151;
 }
 .phy-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 3px solid #111827;
-    cursor: pointer;
-    transition: transform 0.1s, box-shadow 0.1s;
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%; border: 3px solid #111827;
+    cursor: pointer; transition: transform 0.1s;
 }
 .phy-slider:hover::-webkit-slider-thumb { transform: scale(1.2); }
-.phy-slider::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 3px solid #111827;
-    cursor: pointer;
-}
+.phy-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #111827; cursor: pointer; }
 .phy-slider::-moz-range-track { height: 10px; border-radius: 5px; background: #374151; }
-
-/* Per-colour variants — thumb colour */
-.phy-slider.s-yellow::-webkit-slider-thumb { background: #facc15; box-shadow: 0 0 8px #facc1580; }
-.phy-slider.s-yellow::-moz-range-thumb     { background: #facc15; }
-.phy-slider.s-yellow { accent-color: #facc15; }
 
 .phy-slider.s-red::-webkit-slider-thumb    { background: #f87171; box-shadow: 0 0 8px #f8717180; }
 .phy-slider.s-red::-moz-range-thumb        { background: #f87171; }
-.phy-slider.s-red { accent-color: #f87171; }
-
 .phy-slider.s-blue::-webkit-slider-thumb   { background: #60a5fa; box-shadow: 0 0 8px #60a5fa80; }
 .phy-slider.s-blue::-moz-range-thumb       { background: #60a5fa; }
-.phy-slider.s-blue { accent-color: #60a5fa; }
+.phy-slider.s-teal::-webkit-slider-thumb   { background: #2dd4bf; box-shadow: 0 0 8px #2dd4bf80; }
+.phy-slider.s-teal::-moz-range-thumb       { background: #2dd4bf; }
+.phy-slider.s-yellow::-webkit-slider-thumb { background: #facc15; box-shadow: 0 0 8px #facc1580; }
+.phy-slider.s-yellow::-moz-range-thumb     { background: #facc15; }
+.phy-slider.s-orange::-webkit-slider-thumb { background: #fb923c; box-shadow: 0 0 8px #fb923c80; }
+.phy-slider.s-orange::-moz-range-thumb     { background: #fb923c; }
 </style>
 
 <main class="min-h-screen bg-gray-950 text-white">
@@ -50,185 +32,214 @@
     <!-- Header -->
     <div class="bg-gray-900 border-b border-gray-800">
         <div class="max-w-5xl mx-auto px-6 py-10">
-            <a href="/posts/" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white mb-6 transition-colors">
-                ← All guides
-            </a>
+            <div class="flex flex-wrap gap-3 items-center mb-6">
+                <a href="/posts/" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+                    ← All guides
+                </a>
+                <span class="text-gray-700">·</span>
+                <a href="/" class="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors">
+                    🚀 Open Simulator
+                </a>
+            </div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-purple-500/15 border border-purple-400/25 rounded-full text-xs text-purple-300 font-semibold tracking-wide mb-4">
                 ⚗️ Interactive Physics
             </div>
-            <h1 class="text-3xl md:text-4xl font-black tracking-tight text-white mb-3">
-                {{ .Title }}
-            </h1>
-            <p class="text-gray-400 text-lg leading-relaxed max-w-2xl">
-                {{ .Params.description }}
-            </p>
+            <h1 class="text-3xl md:text-4xl font-black tracking-tight text-white mb-3">{{ .Title }}</h1>
+            <p class="text-gray-400 text-lg leading-relaxed max-w-2xl">{{ .Params.description }}</p>
         </div>
     </div>
 
     <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col gap-12">
 
-        <!-- ── SECTION 1: Crack the Code ─────────────────────────── -->
+        <!-- ══ SECTION 1: Formula Decoder ══════════════════════════════ -->
         <section>
             <h2 class="text-2xl font-black text-white mb-1">🔍 Crack the Code: What Each Letter Means</h2>
-            <p class="text-gray-400 mb-6 text-sm">Scientists love using single letters instead of long words. Here's the secret decoder!</p>
+            <p class="text-gray-400 mb-6 text-sm">Scientists use single letters to save time. Here's the secret decoder — every letter is a real thing you can touch!</p>
 
-            <!-- The formula banner -->
-            <div class="bg-gray-900 border border-gray-700 rounded-2xl p-5 mb-6 text-center font-mono">
-                <div class="text-gray-500 text-xs uppercase tracking-widest mb-2">The Formula That Controls Everything</div>
-                <div class="text-xl md:text-2xl font-black text-white">
-                    <span class="text-green-300">v<sub>t</sub></span>
-                    <span class="text-gray-400"> = √( 2 · </span>
-                    <span class="text-red-300">m</span>
-                    <span class="text-gray-400"> · </span>
-                    <span class="text-orange-300">g</span>
-                    <span class="text-gray-400"> / </span>
-                    <span class="text-blue-300">ρ</span>
-                    <span class="text-gray-400"> · </span>
-                    <span class="text-purple-300">C<sub>d</sub></span>
-                    <span class="text-gray-400"> · </span>
-                    <span class="text-yellow-300">A</span>
-                    <span class="text-gray-400"> )</span>
+            <!-- Two chained formulas -->
+            <div class="flex flex-col gap-3 mb-6">
+                <!-- Formula 1: hang time chain -->
+                <div class="bg-gray-900 border border-gray-700 rounded-2xl p-5 text-center font-mono">
+                    <div class="text-gray-500 text-xs uppercase tracking-widest mb-2">Step 1 — How fast does it fall?</div>
+                    <div class="text-xl md:text-2xl font-black text-white">
+                        <span class="text-green-300">v<sub>t</sub></span>
+                        <span class="text-gray-400"> = √( 2 · </span><span class="text-red-300">m</span>
+                        <span class="text-gray-400"> · </span><span class="text-orange-300">g</span>
+                        <span class="text-gray-400"> / </span><span class="text-blue-300">ρ</span>
+                        <span class="text-gray-400"> · </span><span class="text-purple-300">C<sub>d</sub></span>
+                        <span class="text-gray-400"> · </span><span class="text-yellow-300">A</span><span class="text-gray-400"> )</span>
+                    </div>
+                    <div class="text-gray-500 text-xs mt-2">terminal velocity — the steady falling speed the ball reaches</div>
                 </div>
-                <div class="text-gray-500 text-xs mt-2">= the speed your ball eventually falls at (terminal velocity)</div>
+                <!-- Formula 2: hang time -->
+                <div class="bg-gray-900 border border-gray-700 rounded-2xl p-5 text-center font-mono">
+                    <div class="text-gray-500 text-xs uppercase tracking-widest mb-2">Step 2 — How long does it stay up?</div>
+                    <div class="text-xl md:text-2xl font-black text-white">
+                        <span class="text-cyan-300">t</span>
+                        <span class="text-gray-400"> ≈ </span>
+                        <span class="text-sky-300">h</span>
+                        <span class="text-gray-400"> ÷ </span>
+                        <span class="text-green-300">v<sub>t</sub></span>
+                    </div>
+                    <div class="text-gray-500 text-xs mt-2">hang time ≈ peak height ÷ terminal velocity</div>
+                </div>
             </div>
 
             <!-- Letter decoder cards -->
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
-                <!-- vt -->
                 <div class="bg-gray-900 rounded-xl border-2 border-green-500/30 p-5 flex flex-col gap-2">
                     <div class="flex items-start justify-between">
                         <span class="text-3xl font-black font-mono text-green-300">v<sub class="text-xl">t</sub></span>
                         <span class="text-xs px-2 py-0.5 bg-green-500/10 text-green-400 rounded-full border border-green-500/20 font-semibold">⬇️ smaller = better</span>
                     </div>
                     <div class="text-white font-bold text-sm">Terminal Velocity</div>
-                    <div class="text-gray-400 text-xs leading-relaxed">
-                        How fast your ball falls once it stops speeding up. Like a skydiver who's been falling for a while — they stop accelerating and drift at a steady speed.
-                    </div>
-                    <div class="mt-auto pt-2 text-xs font-semibold text-green-400">🎯 This is what the formula calculates</div>
+                    <div class="text-gray-400 text-xs leading-relaxed">How fast the ball falls once it stops speeding up — like a skydiver who reaches a steady falling speed. Lower = floats longer = more hang time!</div>
                 </div>
 
-                <!-- m -->
+                <div class="bg-gray-900 rounded-xl border-2 border-sky-500/30 p-5 flex flex-col gap-2">
+                    <div class="flex items-start justify-between">
+                        <span class="text-3xl font-black font-mono text-sky-300">h</span>
+                        <span class="text-xs px-2 py-0.5 bg-teal-500/10 text-teal-400 rounded-full border border-teal-500/20 font-semibold">🚀 launch controls this</span>
+                    </div>
+                    <div class="text-white font-bold text-sm">Peak Height</div>
+                    <div class="text-gray-400 text-xs leading-relaxed">How high the rocket goes before releasing the parachute. Higher peak = longer fall = more time in the air. Your PSI + water control this!</div>
+                </div>
+
                 <div class="bg-gray-900 rounded-xl border-2 border-red-500/30 p-5 flex flex-col gap-2">
                     <div class="flex items-start justify-between">
                         <span class="text-3xl font-black font-mono text-red-300">m</span>
-                        <span class="text-xs px-2 py-0.5 bg-red-500/10 text-red-400 rounded-full border border-red-500/20 font-semibold">⚙️ you partly control</span>
+                        <span class="text-xs px-2 py-0.5 bg-red-500/10 text-red-400 rounded-full border border-red-500/20 font-semibold">⚙️ partly yours</span>
                     </div>
-                    <div class="text-white font-bold text-sm">Mass (how heavy it is)</div>
+                    <div class="text-white font-bold text-sm">Mass (total weight)</div>
                     <div class="text-gray-400 text-xs leading-relaxed">
-                        The total weight of your ping-pong ball + parachute + strings.
-                        <br><br>
-                        🏓 Ping-pong ball = <strong class="text-white">2.7 g</strong> (competition rule!)<br>
-                        🪂 Parachute fabric = ~35 g<br>
-                        🧵 Strings + mount = ~7 g<br>
-                        <strong class="text-white">Total ≈ 45 g</strong>
+                        🏓 Ping-pong ball = <strong class="text-white">2.7 g</strong> (fixed by competition rules!)<br>
+                        🪂 Parachute fabric ≈ 30–35 g<br>
+                        🧵 Strings + mount ≈ 7 g<br>
+                        <strong class="text-white">Total ≈ 40–45 g</strong>
                     </div>
-                    <div class="mt-auto pt-2 text-xs font-semibold text-orange-400">⬆️ heavier = falls faster</div>
                 </div>
 
-                <!-- g -->
                 <div class="bg-gray-900 rounded-xl border-2 border-orange-500/30 p-5 flex flex-col gap-2">
                     <div class="flex items-start justify-between">
                         <span class="text-3xl font-black font-mono text-orange-300">g</span>
-                        <span class="text-xs px-2 py-0.5 bg-gray-700 text-gray-400 rounded-full border border-gray-600 font-semibold">🔒 fixed by Earth</span>
+                        <span class="text-xs px-2 py-0.5 bg-gray-700 text-gray-400 rounded-full border border-gray-600 font-semibold">🔒 fixed — Earth's gravity</span>
                     </div>
                     <div class="text-white font-bold text-sm">Gravity (9.81 m/s²)</div>
-                    <div class="text-gray-400 text-xs leading-relaxed">
-                        Every second something falls, it speeds up by 9.81 m/s. Earth's gravity never changes. You can't fight it — only slow it down with drag!
-                        <br><br>
-                        On the Moon, g = 1.62 m/s². Parachutes would work amazingly there... if there was air. 😬
-                    </div>
-                    <div class="mt-auto pt-2 text-xs text-gray-500">= 32.2 ft/s² in the old-school units</div>
+                    <div class="text-gray-400 text-xs leading-relaxed">Every second something falls, it gains 9.81 m/s of downward speed. Earth doesn't negotiate. You can't fight it — you can only slow it with a parachute!</div>
                 </div>
 
-                <!-- rho -->
                 <div class="bg-gray-900 rounded-xl border-2 border-blue-500/30 p-5 flex flex-col gap-2">
                     <div class="flex items-start justify-between">
                         <span class="text-3xl font-black font-mono text-blue-300">ρ</span>
-                        <span class="text-xs px-2 py-0.5 bg-gray-700 text-gray-400 rounded-full border border-gray-600 font-semibold">🔒 fixed by weather</span>
+                        <span class="text-xs px-2 py-0.5 bg-gray-700 text-gray-400 rounded-full border border-gray-600 font-semibold">🔒 fixed — air at sea level</span>
                     </div>
-                    <div class="text-white font-bold text-sm">Air Density (rho, ρ)</div>
-                    <div class="text-gray-400 text-xs leading-relaxed">
-                        How many air molecules are packed into each cubic meter. At sea level: <strong class="text-white">1.225 kg/m³</strong>.
-                        <br><br>
-                        Dense air = more molecules to push back = more drag = slower fall.
-                        High altitude air is thinner → less drag → parachutes work worse on mountains!
-                    </div>
-                    <div class="mt-auto pt-2 text-xs font-semibold text-blue-400">⬆️ thicker air = slower fall</div>
+                    <div class="text-white font-bold text-sm">Air Density (rho = ρ)</div>
+                    <div class="text-gray-400 text-xs leading-relaxed">How many air molecules are packed per cubic meter. At sea level: <strong class="text-white">1.225 kg/m³</strong>. Denser air = more molecules hitting your chute = more drag = slower fall!</div>
                 </div>
 
-                <!-- Cd -->
                 <div class="bg-gray-900 rounded-xl border-2 border-purple-500/30 p-5 flex flex-col gap-2">
                     <div class="flex items-start justify-between">
                         <span class="text-3xl font-black font-mono text-purple-300">C<sub class="text-xl">d</sub></span>
                         <span class="text-xs px-2 py-0.5 bg-gray-700 text-gray-400 rounded-full border border-gray-600 font-semibold">🔒 fixed by shape</span>
                     </div>
                     <div class="text-white font-bold text-sm">Drag Coefficient</div>
-                    <div class="text-gray-400 text-xs leading-relaxed">
-                        How good a shape is at catching air. "Coefficient" just means "a number that measures how much."
-                        <br><br>
-                        🏎️ Race car: Cd ≈ 0.3 (slips through air)<br>
-                        🪂 Hemisphere chute: Cd = <strong class="text-white">1.5</strong> (terrible at slipping!)<br>
-                        🥏 Flat plate: Cd ≈ 1.2
-                    </div>
-                    <div class="mt-auto pt-2 text-xs font-semibold text-purple-400">⬆️ higher = chute catches more air</div>
+                    <div class="text-gray-400 text-xs leading-relaxed">How "grabby" the shape is at catching air.<br>🏎️ Race car: 0.3 (slippery)<br>🪂 Hemisphere chute: <strong class="text-white">1.5</strong> (terrible at slipping!)<br>High = good for slowing down</div>
                 </div>
 
-                <!-- A -->
-                <div class="bg-gray-900 rounded-xl border-2 border-yellow-500/30 p-5 flex flex-col gap-2">
+                <div class="bg-gray-900 rounded-xl border-2 border-yellow-500/30 p-5 flex flex-col gap-2 sm:col-span-2 lg:col-span-3 lg:col-start-2 lg:col-end-3">
                     <div class="flex items-start justify-between">
                         <span class="text-3xl font-black font-mono text-yellow-300">A</span>
-                        <span class="text-xs px-2 py-0.5 bg-yellow-500/10 text-yellow-400 rounded-full border border-yellow-500/20 font-semibold">⚙️ YOU control this!</span>
+                        <span class="text-xs px-2 py-0.5 bg-yellow-500/10 text-yellow-400 rounded-full border border-yellow-500/20 font-semibold">🏆 YOUR BIGGEST LEVER!</span>
                     </div>
-                    <div class="text-white font-bold text-sm">Area of the Parachute</div>
+                    <div class="text-white font-bold text-sm">Parachute Area = π × (diameter ÷ 2)²</div>
                     <div class="text-gray-400 text-xs leading-relaxed">
-                        The size of your parachute circle. Bigger diameter = MUCH bigger area because A = π × r².
-                        <br><br>
-                        🪂 10" chute = 78 in² of area<br>
-                        🪂 20" chute = 314 in² (4× bigger!)<br>
-                        🪂 30" chute = <strong class="text-white">707 in²</strong> (9× bigger than 10"!!)
+                        How big your circular chute is. Doubling the diameter makes the area 4× bigger because area = π × r².<br>
+                        10" chute = 79 in² · 20" chute = 314 in² (4×!) · <strong class="text-white">30" chute = 707 in² (9× bigger than 10"!!)</strong>
                     </div>
-                    <div class="mt-auto pt-2 text-xs font-semibold text-yellow-400">🏆 Your biggest lever — always max this out!</div>
                 </div>
 
             </div>
 
-            <!-- Quick summary -->
+            <!-- Key insight -->
             <div class="mt-5 bg-blue-500/5 border border-blue-400/20 rounded-xl p-4">
-                <div class="text-blue-300 font-bold text-sm mb-2">💡 The Big Picture in One Sentence:</div>
+                <div class="text-blue-300 font-bold text-sm mb-1">💡 The two things you control:</div>
                 <div class="text-gray-300 text-sm leading-relaxed">
-                    A heavier ball (<span class="text-red-300 font-mono font-bold">m↑</span>) falls faster, but a bigger parachute
-                    (<span class="text-yellow-300 font-mono font-bold">A↑</span>) slows it down — and area wins because it's in the formula's
-                    <em>bottom</em>, making the whole result smaller. <strong class="text-white">Bigger chute always beats heavier ball.</strong>
+                    🚀 <strong class="text-white">PSI + Water</strong> → how high the rocket goes (<span class="text-sky-300 font-mono font-bold">h</span> gets bigger) →
+                    more seconds of falling time<br>
+                    🪂 <strong class="text-white">Bigger Chute</strong> → bigger <span class="text-yellow-300 font-mono font-bold">A</span> →
+                    smaller <span class="text-green-300 font-mono font-bold">v<sub>t</sub></span> →
+                    each foot of height takes more seconds → hang time goes up both ways!
                 </div>
             </div>
         </section>
 
-        <!-- ── SECTION 2: Interactive Calculator ───────────────────── -->
+        <!-- ══ SECTION 2: Calculator ════════════════════════════════════ -->
         <section>
-            <h2 class="text-2xl font-black text-white mb-1">🎛️ Your Launch Calculator</h2>
-            <p class="text-gray-400 mb-6 text-sm">Move the sliders — see what happens to your hang time instantly!</p>
+            <h2 class="text-2xl font-black text-white mb-1">🎛️ Launch Calculator</h2>
+            <p class="text-gray-400 mb-2 text-sm">All five sliders feed into the same formula the simulator uses. Numbers will match! 🎯</p>
 
             <div class="grid lg:grid-cols-2 gap-6" x-data="physicsCalc()" x-init="calc()">
 
-                <!-- Left: controls -->
-                <div class="bg-gray-900 rounded-xl border border-gray-800 p-6 flex flex-col gap-7">
+                <!-- Left: inputs -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-6 flex flex-col gap-6">
 
-                    <!-- Parachute diameter -->
+                    <!-- Venue -->
                     <div>
-                        <div class="flex justify-between items-baseline mb-3">
+                        <label class="font-bold text-white mb-2 block">🏟️ Venue</label>
+                        <div class="flex gap-2">
+                            <button @click="setVenue('indoor')"
+                                    :class="venue==='indoor' ? 'bg-green-700 border-green-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
+                                    class="flex-1 py-2 px-3 rounded-lg border text-sm font-bold transition-all">
+                                🏠 Indoor
+                            </button>
+                            <button @click="setVenue('outdoor')"
+                                    :class="venue==='outdoor' ? 'bg-blue-700 border-blue-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
+                                    class="flex-1 py-2 px-3 rounded-lg border text-sm font-bold transition-all">
+                                🌤️ Outdoor
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PSI -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <label class="font-bold text-white">🔴 Air Pressure</label>
+                            <span class="text-red-300 font-black text-lg font-mono" x-text="psi + ' PSI'"></span>
+                        </div>
+                        <input type="range" :min="venue==='indoor' ? 5 : 20" :max="venue==='indoor' ? 40 : 80" step="1"
+                               x-model.number="psi" @input="calc()" class="phy-slider s-red">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span x-text="venue==='indoor' ? '5 PSI' : '20 PSI'"></span>
+                            <span x-text="venue==='indoor' ? 'max 40 ⚠️ ceiling' : 'max 80 outdoor'"></span>
+                        </div>
+                    </div>
+
+                    <!-- Water -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <label class="font-bold text-white">💧 Water Volume</label>
+                            <span class="text-teal-300 font-black text-lg font-mono" x-text="water.toFixed(2) + ' L'"></span>
+                        </div>
+                        <input type="range" min="0" :max="venue==='indoor' ? 0.5 : 1.0" step="0.05"
+                               x-model.number="water" @input="calc()" class="phy-slider s-teal">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>0 L</span>
+                            <span class="text-yellow-500 font-semibold">← sweet spot →</span>
+                            <span x-text="venue==='indoor' ? '0.5 L' : '1.0 L'"></span>
+                        </div>
+                    </div>
+
+                    <!-- Chute diameter -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
                             <label class="font-bold text-white">🪂 Parachute Diameter</label>
                             <span class="text-yellow-300 font-black text-lg font-mono" x-text="chuteDiameter + ' inches'"></span>
                         </div>
                         <input type="range" min="6" max="30" step="1"
-                               x-model.number="chuteDiameter" @input="calc()"
-                               class="phy-slider s-yellow">
-                        <div class="flex justify-between text-xs text-gray-500 mt-2">
-                            <span>6" tiny</span>
-                            <span class="text-gray-600">|</span>
-                            <span>15" medium</span>
-                            <span class="text-gray-600">|</span>
-                            <span>30" max 🏆</span>
+                               x-model.number="chuteDiameter" @input="calc()" class="phy-slider s-yellow">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>6" tiny</span><span>30" max 🏆</span>
                         </div>
                     </div>
 
@@ -236,72 +247,36 @@
                     <div>
                         <div class="flex justify-between items-baseline mb-1">
                             <label class="font-bold text-white">⚖️ Payload Mass</label>
-                            <span class="text-red-300 font-black text-lg font-mono" x-text="payloadMass + ' g'"></span>
+                            <span class="text-orange-300 font-black text-lg font-mono" x-text="payloadMass + ' g'"></span>
                         </div>
-                        <div class="text-xs text-gray-500 mb-3">
-                            🏓 Ball = 2.7 g fixed by rules · 🪂 chute + strings = the rest
-                        </div>
-                        <input type="range" min="20" max="100" step="1"
-                               x-model.number="payloadMass" @input="calc()"
-                               class="phy-slider s-red">
-                        <div class="flex justify-between text-xs text-gray-500 mt-2">
-                            <span>20 g light</span>
-                            <span class="text-yellow-500 font-semibold">← 45 g typical →</span>
+                        <div class="text-xs text-gray-500 mb-2">🏓 Ball alone = 2.7 g · slide up to add chute + strings</div>
+                        <input type="range" min="1" max="100" step="1"
+                               x-model.number="payloadMass" @input="calc()" class="phy-slider s-orange">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>1 g (ball only)</span>
+                            <span class="text-yellow-500 font-semibold">45 g typical</span>
                             <span>100 g heavy</span>
-                        </div>
-                    </div>
-
-                    <!-- Launch height -->
-                    <div>
-                        <div class="flex justify-between items-baseline mb-3">
-                            <label class="font-bold text-white">📏 Launch Height</label>
-                            <span class="text-blue-300 font-black text-lg font-mono" x-text="launchHeight + ' ft'"></span>
-                        </div>
-                        <input type="range" min="5" max="120" step="1"
-                               x-model.number="launchHeight" @input="calc()"
-                               class="phy-slider s-blue">
-                        <div class="flex justify-between text-xs text-gray-500 mt-2">
-                            <span>5 ft low</span>
-                            <span class="text-red-400 font-semibold">20 ft ceiling ⚠️</span>
-                            <span>120 ft outdoor</span>
-                        </div>
-                    </div>
-
-                    <!-- Venue -->
-                    <div>
-                        <label class="font-bold text-white mb-3 block">🏟️ Venue</label>
-                        <div class="flex gap-2">
-                            <button @click="setVenue('indoor')"
-                                    :class="venue==='indoor' ? 'bg-green-600 border-green-400 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
-                                    class="flex-1 py-2 px-3 rounded-lg border text-sm font-bold transition-all">
-                                🏠 Indoor
-                            </button>
-                            <button @click="setVenue('outdoor')"
-                                    :class="venue==='outdoor' ? 'bg-blue-600 border-blue-400 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
-                                    class="flex-1 py-2 px-3 rounded-lg border text-sm font-bold transition-all">
-                                🌤️ Outdoor
-                            </button>
                         </div>
                     </div>
 
                     <!-- Wind -->
                     <div>
-                        <label class="font-bold text-white mb-1 block">🌬️ Wind Conditions</label>
-                        <div class="text-xs text-gray-500 mb-3" x-text="windDesc"></div>
+                        <label class="font-bold text-white mb-1 block">🌬️ Wind</label>
+                        <div class="text-xs text-gray-500 mb-2" x-text="windDesc"></div>
                         <div class="flex gap-2">
                             <button @click="setWind('calm')"
-                                    :class="wind==='calm' ? 'bg-teal-700 border-teal-400 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
-                                    class="flex-1 py-2 px-2 rounded-lg border text-xs font-bold transition-all">
+                                    :class="wind==='calm' ? 'bg-teal-700 border-teal-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
+                                    class="flex-1 py-2 px-2 rounded-lg border text-xs font-bold transition-all text-center">
                                 🌿 Calm<br><span class="font-normal opacity-70">0 mph</span>
                             </button>
                             <button @click="setWind('low')"
-                                    :class="wind==='low' ? 'bg-sky-700 border-sky-400 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
-                                    class="flex-1 py-2 px-2 rounded-lg border text-xs font-bold transition-all">
+                                    :class="wind==='low' ? 'bg-sky-700 border-sky-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
+                                    class="flex-1 py-2 px-2 rounded-lg border text-xs font-bold transition-all text-center">
                                 🌬️ Low<br><span class="font-normal opacity-70">~5 mph</span>
                             </button>
                             <button @click="setWind('high')"
-                                    :class="wind==='high' ? 'bg-indigo-700 border-indigo-400 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
-                                    class="flex-1 py-2 px-2 rounded-lg border text-xs font-bold transition-all">
+                                    :class="wind==='high' ? 'bg-indigo-700 border-indigo-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'"
+                                    class="flex-1 py-2 px-2 rounded-lg border text-xs font-bold transition-all text-center">
                                 💨 High<br><span class="font-normal opacity-70">~15 mph</span>
                             </button>
                         </div>
@@ -312,7 +287,20 @@
                 <!-- Right: results -->
                 <div class="flex flex-col gap-4">
 
-                    <!-- Big hang time result -->
+                    <!-- Peak height computed from PSI + water -->
+                    <div class="bg-gray-900 rounded-xl border border-gray-700 p-4">
+                        <div class="text-xs text-gray-500 uppercase tracking-wider mb-2 font-bold">🚀 Computed Peak Height</div>
+                        <div class="flex items-end gap-3 mb-1">
+                            <span class="text-4xl font-black text-sky-300 font-mono" x-text="peakHeightFt.toFixed(1) + ' ft'"></span>
+                            <span class="text-gray-500 text-sm mb-1">from your PSI + water</span>
+                        </div>
+                        <div x-show="venue==='indoor' && peakHeightFt > 20"
+                             x-cloak class="mt-2 text-red-400 text-xs font-bold">⚠️ Ceiling violation! Reduce PSI or water.</div>
+                        <div x-show="venue==='indoor' && peakHeightFt <= 20 && peakHeightFt > 0"
+                             class="mt-2 text-green-400 text-xs" x-text="'✓ Under ceiling — using ' + peakHeightFt.toFixed(1) + ' ft for hang time'"></div>
+                    </div>
+
+                    <!-- Big hang time -->
                     <div class="bg-gray-900 rounded-xl border-2 p-6 text-center transition-all"
                          :class="hangSignal.border">
                         <div class="text-xs text-gray-500 uppercase tracking-widest mb-2">Estimated Hang Time</div>
@@ -322,23 +310,23 @@
                         <div class="text-gray-400 text-xs leading-relaxed" x-text="hangSignal.tip"></div>
                     </div>
 
-                    <!-- Stats grid -->
+                    <!-- Stats -->
                     <div class="grid grid-cols-3 gap-3">
                         <div class="bg-gray-900 rounded-xl border border-gray-800 p-3 text-center">
                             <div class="text-lg font-black text-green-300 font-mono" x-text="termVel.toFixed(1) + ' ft/s'"></div>
                             <div class="text-gray-500 text-xs mt-0.5">terminal v<sub>t</sub></div>
                         </div>
                         <div class="bg-gray-900 rounded-xl border border-gray-800 p-3 text-center">
-                            <div class="text-lg font-black text-yellow-300 font-mono" x-text="chuteArea.toFixed(1) + ' in²'"></div>
+                            <div class="text-lg font-black text-yellow-300 font-mono" x-text="chuteAreaIn.toFixed(0) + ' in²'"></div>
                             <div class="text-gray-500 text-xs mt-0.5">chute area A</div>
                         </div>
                         <div class="bg-gray-900 rounded-xl border border-gray-800 p-3 text-center">
-                            <div class="text-lg font-black font-mono" :class="driftFt > 0 ? 'text-indigo-300' : 'text-gray-600'" x-text="driftFt > 0 ? driftFt.toFixed(0) + ' ft' : '— ft'"></div>
-                            <div class="text-gray-500 text-xs mt-0.5">drift distance</div>
+                            <div class="text-lg font-black font-mono" :class="driftFt > 0 ? 'text-indigo-300' : 'text-gray-600'" x-text="driftFt > 0 ? '~' + driftFt.toFixed(0) + ' ft' : '— ft'"></div>
+                            <div class="text-gray-500 text-xs mt-0.5">drift (wind)</div>
                         </div>
                     </div>
 
-                    <!-- Wind effect callout -->
+                    <!-- Wind advice -->
                     <div class="bg-gray-900 rounded-xl border border-gray-800 p-4">
                         <div class="text-xs text-gray-500 font-bold uppercase tracking-wider mb-2">Wind Effect</div>
                         <div class="flex items-start gap-3">
@@ -348,14 +336,6 @@
                                 <div class="text-gray-400 text-xs mt-1 leading-relaxed" x-text="windSignal.tip"></div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Ceiling warning -->
-                    <div x-show="venue==='indoor' && launchHeight > 19"
-                         x-cloak
-                         class="bg-red-500/10 border border-red-500/40 rounded-xl p-4 text-center">
-                        <div class="text-red-400 font-bold text-sm">⚠️ CEILING VIOLATION!</div>
-                        <div class="text-red-300/70 text-xs mt-1">Indoor ceiling is ~20 ft. Lower your height or switch to outdoor!</div>
                     </div>
 
                     <!-- Chute signal -->
@@ -374,7 +354,7 @@
             </div>
         </section>
 
-        <!-- ── SECTION 3: Rating table ─────────────────────────────── -->
+        <!-- ══ SECTION 3: Rating table ══════════════════════════════════ -->
         <section>
             <h2 class="text-2xl font-black text-white mb-1">🏆 What's a Good Score?</h2>
             <p class="text-gray-400 mb-5 text-sm">Here's how to read what the calculator gives you.</p>
@@ -389,32 +369,118 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-800">
-                        <tr class="bg-green-500/5">
-                            <td class="px-4 py-3 font-bold text-green-400">🟢 Excellent</td>
-                            <td class="px-4 py-3 text-white font-black">6+ sec</td>
-                            <td class="px-4 py-3 text-gray-300">Competition-ready! Podium potential.</td>
-                            <td class="px-4 py-3 text-gray-400">Nothing — protect this setup!</td>
-                        </tr>
-                        <tr class="bg-yellow-500/5">
-                            <td class="px-4 py-3 font-bold text-yellow-400">🟡 Good</td>
-                            <td class="px-4 py-3 text-white font-black">4–6 sec</td>
-                            <td class="px-4 py-3 text-gray-300">Solid setup, small tweaks away from great.</td>
-                            <td class="px-4 py-3 text-gray-400">Bigger chute or a little more height.</td>
-                        </tr>
-                        <tr class="bg-orange-500/5">
-                            <td class="px-4 py-3 font-bold text-orange-400">🟠 Okay</td>
-                            <td class="px-4 py-3 text-white font-black">2–4 sec</td>
-                            <td class="px-4 py-3 text-gray-300">Parachute works but under-sized.</td>
-                            <td class="px-4 py-3 text-gray-400">Max the chute — it's always free points.</td>
-                        </tr>
-                        <tr class="bg-red-500/5">
-                            <td class="px-4 py-3 font-bold text-red-400">🔴 Uh-oh</td>
-                            <td class="px-4 py-3 text-white font-black">under 2 sec</td>
-                            <td class="px-4 py-3 text-gray-300">Something's seriously off.</td>
-                            <td class="px-4 py-3 text-gray-400">Bigger chute AND more launch height.</td>
-                        </tr>
+                        <tr class="bg-green-500/5"><td class="px-4 py-3 font-bold text-green-400">🟢 Excellent</td><td class="px-4 py-3 text-white font-black">6+ sec</td><td class="px-4 py-3 text-gray-300">Competition-ready! Podium potential.</td><td class="px-4 py-3 text-gray-400">Nothing — protect this setup!</td></tr>
+                        <tr class="bg-yellow-500/5"><td class="px-4 py-3 font-bold text-yellow-400">🟡 Good</td><td class="px-4 py-3 text-white font-black">4–6 sec</td><td class="px-4 py-3 text-gray-300">Solid — small tweaks away from great.</td><td class="px-4 py-3 text-gray-400">Bigger chute or more height.</td></tr>
+                        <tr class="bg-orange-500/5"><td class="px-4 py-3 font-bold text-orange-400">🟠 Okay</td><td class="px-4 py-3 text-white font-black">2–4 sec</td><td class="px-4 py-3 text-gray-300">Parachute works but under-sized.</td><td class="px-4 py-3 text-gray-400">Max the chute — always free points.</td></tr>
+                        <tr class="bg-red-500/5"><td class="px-4 py-3 font-bold text-red-400">🔴 Uh-oh</td><td class="px-4 py-3 text-white font-black">&lt;2 sec</td><td class="px-4 py-3 text-gray-300">Something's off.</td><td class="px-4 py-3 text-gray-400">Bigger chute + more launch height.</td></tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+        <!-- ══ SECTION 4: Launch Formula ═══════════════════════════════ -->
+        <section>
+            <h2 class="text-2xl font-black text-white mb-1">🚀 The Launch Formula</h2>
+            <p class="text-gray-400 mb-6 text-sm">How does PSI + water turn into height? Here's the physics chain — from air pressure to peak altitude.</p>
+
+            <!-- Step by step chain -->
+            <div class="flex flex-col gap-4">
+
+                <!-- Step 1: Pressure = Force -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-300 font-black text-sm flex-shrink-0">1</div>
+                        <div class="font-bold text-white">Pressure creates a pushing force</div>
+                    </div>
+                    <div class="bg-gray-950 rounded-lg p-4 font-mono text-center mb-3">
+                        <span class="text-red-300 text-xl font-black">F</span>
+                        <span class="text-gray-400 text-xl"> = </span>
+                        <span class="text-red-200 text-xl font-black">PSI</span>
+                        <span class="text-gray-400 text-xl"> × </span>
+                        <span class="text-orange-300 text-xl font-black">A<sub>nozzle</sub></span>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        Pressure (PSI) pushes on the nozzle opening area. More PSI → bigger push force.
+                        Think of it like squeezing a water balloon — the harder you squeeze (PSI), the faster water shoots out the hole (nozzle).
+                        <br><span class="text-red-300 font-semibold mt-1 block">↑ PSI → ↑ thrust force F</span>
+                    </div>
+                </div>
+
+                <!-- Step 2: Water = Propellant -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 font-black text-sm flex-shrink-0">2</div>
+                        <div class="font-bold text-white">Water gives the push something heavy to throw</div>
+                    </div>
+                    <div class="bg-gray-950 rounded-lg p-4 font-mono text-center mb-3">
+                        <span class="text-teal-300 text-xl font-black">Impulse</span>
+                        <span class="text-gray-400 text-xl"> = </span>
+                        <span class="text-red-300 text-xl font-black">F</span>
+                        <span class="text-gray-400 text-xl"> × </span>
+                        <span class="text-teal-200 text-xl font-black">t<sub>water</sub></span>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        More water = the push lasts longer (more seconds of thrust). Water is 833× denser than air, so throwing water downward gives a massive reaction force upward. But too much water makes the rocket so heavy it can't climb fast.
+                        <br><span class="text-teal-300 font-semibold mt-1 block">↑ water → ↑ thrust duration, but also ↑ weight — sweet spot exists!</span>
+                    </div>
+                </div>
+
+                <!-- Step 3: Impulse → height -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-300 font-black text-sm flex-shrink-0">3</div>
+                        <div class="font-bold text-white">Impulse converts to height</div>
+                    </div>
+                    <div class="bg-gray-950 rounded-lg p-4 font-mono text-center mb-3">
+                        <span class="text-sky-300 text-xl font-black">h</span>
+                        <span class="text-gray-400 text-xl"> ≈ </span>
+                        <span class="text-sky-200 text-xl font-black">v<sub>end</sub>²</span>
+                        <span class="text-gray-400 text-xl"> ÷ (2 × </span>
+                        <span class="text-orange-300 text-xl font-black">g</span>
+                        <span class="text-gray-400 text-xl">)</span>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        At the end of the water phase the rocket is moving fast. From there it coasts upward, slowing down at 9.81 m/s² until it stops — that's the peak. It's the same physics as throwing a ball straight up: the faster it leaves your hand, the higher it goes.
+                        <br><span class="text-sky-300 font-semibold mt-1 block">↑ launch speed → ↑ peak height h</span>
+                    </div>
+                </div>
+
+                <!-- Step 4: height → hang time -->
+                <div class="bg-gray-900 rounded-xl border border-gray-800 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center text-green-300 font-black text-sm flex-shrink-0">4</div>
+                        <div class="font-bold text-white">Height + Chute = Hang Time 🎉</div>
+                    </div>
+                    <div class="bg-gray-950 rounded-lg p-4 font-mono text-center mb-3">
+                        <span class="text-cyan-300 text-xl font-black">t</span>
+                        <span class="text-gray-400 text-xl"> ≈ </span>
+                        <span class="text-sky-300 text-xl font-black">h</span>
+                        <span class="text-gray-400 text-xl"> ÷ </span>
+                        <span class="text-green-300 text-xl font-black">v<sub>t</sub></span>
+                    </div>
+                    <div class="text-gray-400 text-sm leading-relaxed">
+                        That's it! Peak height divided by terminal velocity. The calculator above does exactly this — and uses the same model as the full simulator, so the numbers match. 🎯
+                    </div>
+                </div>
+
+                <!-- Full chain visual -->
+                <div class="bg-blue-500/5 border border-blue-400/20 rounded-xl p-5">
+                    <div class="text-blue-300 font-bold text-sm mb-3">🔗 The complete chain:</div>
+                    <div class="flex flex-wrap items-center gap-2 text-sm font-mono">
+                        <span class="bg-red-500/15 text-red-300 px-3 py-1 rounded-lg border border-red-500/20">PSI</span>
+                        <span class="text-gray-500">+</span>
+                        <span class="bg-teal-500/15 text-teal-300 px-3 py-1 rounded-lg border border-teal-500/20">Water</span>
+                        <span class="text-gray-400">→</span>
+                        <span class="bg-sky-500/15 text-sky-300 px-3 py-1 rounded-lg border border-sky-500/20">h (peak)</span>
+                        <span class="text-gray-400">+</span>
+                        <span class="bg-yellow-500/15 text-yellow-300 px-3 py-1 rounded-lg border border-yellow-500/20">Big A (chute)</span>
+                        <span class="text-gray-400">→</span>
+                        <span class="bg-green-500/15 text-green-300 px-3 py-1 rounded-lg border border-green-500/20">small v<sub>t</sub></span>
+                        <span class="text-gray-400">→</span>
+                        <span class="bg-cyan-500/15 text-cyan-300 px-4 py-1 rounded-lg border border-cyan-500/20 font-black">🏆 max t</span>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -431,121 +497,107 @@
 
 <script>
 function physicsCalc() {
-    // Wind speed in ft/s for each level
-    const WIND_SPEEDS = { calm: 0, low: 7.3, high: 22.0 };  // 0, ~5 mph, ~15 mph
+    // Same constants as the simulator
+    const GRAVITY    = 9.81;
+    const RHO        = 1.225;
+    const Cd         = 1.5;
+    const M_EMPTY    = 0.05;        // kg — empty rocket body
+    const THRUST_DUR_SCALE = 0.6;   // water volume × this = thrust seconds
+    const THRUST_SCALE = { indoor: 1.25, outdoor: 0.80 };  // same as simulator
+
+    const WIND_SPEEDS = { calm: 0, low: 7.3, high: 22.0 }; // ft/s
     const WIND_DESCS  = {
-        calm: 'Still air — ideal for indoor. Ball lands right below launch point.',
-        low:  'Gentle breeze (~5 mph). A little sideways drift outdoors — usually fine.',
-        high: 'Strong wind (~15 mph). Significant drift — ball lands far from launch pad!'
+        calm: 'Still air — ideal for indoor. Ball falls straight down.',
+        low:  'Gentle breeze (~5 mph). Slight sideways drift outdoors.',
+        high: 'Strong wind (~15 mph). Ball drifts far sideways!'
     };
 
     return {
-        chuteDiameter: 30,
-        payloadMass:   45,
-        launchHeight:  18,
-        venue:         'indoor',
-        wind:          'calm',
-        windDesc:      WIND_DESCS.calm,
+        venue: 'indoor',
+        psi: 20, water: 0.15, chuteDiameter: 30, payloadMass: 45, wind: 'calm',
+        windDesc: WIND_DESCS.calm,
 
-        // computed outputs
-        termVel:     0,
-        hangTime:    0,
-        chuteArea:   0,
-        driftFt:     0,
-        hangSignal:  {},
-        chuteSignal: {},
-        windSignal:  {},
+        // outputs
+        peakHeightFt: 0, termVel: 0, hangTime: 0, chuteAreaIn: 0, driftFt: 0,
+        hangSignal: {}, chuteSignal: {}, windSignal: {},
 
         setVenue(v) {
             this.venue = v;
             if (v === 'indoor') {
-                this.launchHeight = Math.min(this.launchHeight, 19);
-                this.wind = 'calm';
-                this.windDesc = WIND_DESCS.calm;
+                this.psi = 20; this.water = 0.15; this.wind = 'calm'; this.windDesc = WIND_DESCS.calm;
             } else {
-                this.wind = 'low';
-                this.windDesc = WIND_DESCS.low;
+                this.psi = 60; this.water = 0.30; this.wind = 'low'; this.windDesc = WIND_DESCS.low;
             }
             this.calc();
         },
-
-        setWind(level) {
-            this.wind = level;
-            this.windDesc = WIND_DESCS[level];
-            this.calc();
-        },
+        setWind(level) { this.wind = level; this.windDesc = WIND_DESCS[level]; this.calc(); },
 
         calc() {
-            const m      = this.payloadMass / 1000;   // g → kg
-            const g      = 9.81;
-            const rho    = 1.225;
-            const Cd     = 1.5;
-            const dIn    = parseFloat(this.chuteDiameter);
-            const dM     = dIn * 0.0254;              // inches → metres
-            const A      = Math.PI * (dM / 2) ** 2;
-            this.chuteArea = A * 1550;                // m² → in²
+            // ── 1. Peak height (same model as simulator) ─────────────
+            const waterL      = parseFloat(this.water);
+            const psi         = parseFloat(this.psi);
+            const scale       = THRUST_SCALE[this.venue];
+            const thrustForce = psi * scale;              // N (simplified)
+            const mTotal      = M_EMPTY + waterL;         // kg
+            const thrustDur   = waterL > 0 ? waterL * THRUST_DUR_SCALE : 0.05;
 
-            const vtMs   = Math.sqrt((2 * m * g) / (rho * Cd * A));
-            this.termVel = vtMs * 3.281;              // m/s → ft/s
+            // Net force during thrust (simplified, ignoring drag during thrust)
+            const F_net    = thrustForce - (mTotal * GRAVITY);
+            const accel    = Math.max(0, F_net / mTotal); // can't push down
+            const vEndMs   = accel * thrustDur;           // velocity after thrust
+            const hThrust  = 0.5 * accel * thrustDur * thrustDur;  // height during thrust
+            const hCoast   = vEndMs * vEndMs / (2 * GRAVITY);      // coast to apogee
+            const peakM    = hThrust + hCoast;
+            this.peakHeightFt = peakM * 3.28084;
 
-            const hFt    = parseFloat(this.launchHeight);
-            this.hangTime = hFt / this.termVel;
+            // ── 2. Terminal velocity ─────────────────────────────────
+            const m          = parseFloat(this.payloadMass) / 1000;  // g → kg
+            const dInches    = parseFloat(this.chuteDiameter);
+            const dMeters    = dInches * 0.0254;
+            const r          = dMeters / 2;
+            const A          = Math.PI * r * r;
+            this.chuteAreaIn = A * 1550;  // m² → in²
 
-            // Drift distance = hangTime × horizontal wind speed
-            const ws     = WIND_SPEEDS[this.wind];
-            this.driftFt = this.hangTime * ws;
+            const vtMs       = Math.sqrt((2 * m * GRAVITY) / (RHO * Cd * A));
+            this.termVel     = vtMs * 3.281;  // m/s → ft/s
 
-            // ── Hang time signal ───────────────────────────────────────
+            // ── 3. Hang time = peakHeight / termVel ─────────────────
+            const h          = this.peakHeightFt;
+            this.hangTime    = this.termVel > 0 ? h / this.termVel : 0;
+
+            // ── 4. Drift = hangTime × wind speed ─────────────────────
+            this.driftFt     = this.hangTime * WIND_SPEEDS[this.wind];
+
+            // ── Signals ──────────────────────────────────────────────
             const ht = this.hangTime;
             if (ht >= 6) {
-                this.hangSignal = {
-                    color: 'text-green-400', border: 'border-green-500/40',
-                    badge: 'bg-green-500/15 text-green-300 border border-green-400/30',
-                    label: '🟢 Excellent — Competition Ready!',
-                    tip: 'This setup would seriously threaten for a podium finish. Nice work!'
-                };
+                this.hangSignal = { color: 'text-green-400', border: 'border-green-500/40', badge: 'bg-green-500/15 text-green-300 border border-green-400/30', label: '🟢 Excellent — Competition Ready!', tip: 'This setup would threaten for a podium finish. Nice work!' };
             } else if (ht >= 4) {
-                this.hangSignal = {
-                    color: 'text-yellow-400', border: 'border-yellow-500/40',
-                    badge: 'bg-yellow-500/15 text-yellow-300 border border-yellow-400/30',
-                    label: '🟡 Good — Small Tweaks Needed',
-                    tip: 'Try maxing out the parachute size, or aiming for a bit more height.'
-                };
+                this.hangSignal = { color: 'text-yellow-400', border: 'border-yellow-500/40', badge: 'bg-yellow-500/15 text-yellow-300 border border-yellow-400/30', label: '🟡 Good — Small Tweaks Needed', tip: 'Try maxing out the parachute size, or aiming for a bit more height.' };
             } else if (ht >= 2) {
-                this.hangSignal = {
-                    color: 'text-orange-400', border: 'border-orange-500/40',
-                    badge: 'bg-orange-500/15 text-orange-300 border border-orange-400/30',
-                    label: '🟠 Okay — Needs Work',
-                    tip: 'Your chute works but it\'s under-sized for your payload weight. Go bigger!'
-                };
+                this.hangSignal = { color: 'text-orange-400', border: 'border-orange-500/40', badge: 'bg-orange-500/15 text-orange-300 border border-orange-400/30', label: '🟠 Okay — Needs Work', tip: 'Chute is under-sized for your payload weight. Go bigger!' };
             } else {
-                this.hangSignal = {
-                    color: 'text-red-400', border: 'border-red-500/40',
-                    badge: 'bg-red-500/15 text-red-300 border border-red-400/30',
-                    label: '🔴 Uh-oh — Something\'s Off',
-                    tip: 'Very low hang time. Check chute diameter and launch height.'
-                };
+                this.hangSignal = { color: 'text-red-400', border: 'border-red-500/40', badge: 'bg-red-500/15 text-red-300 border border-red-400/30', label: '🔴 Uh-oh — Something\'s Off', tip: 'Very low hang time. Check chute diameter and launch height.' };
             }
 
-            // ── Wind signal ────────────────────────────────────────────
-            if (this.wind === 'calm') {
-                this.windSignal = { icon: '🌿', label: 'Calm — perfect conditions', tip: 'No drift. Ball lands directly below launch point. Ideal for indoor competition.' };
-            } else if (this.wind === 'low') {
-                this.windSignal = { icon: '🌬️', label: `Low wind — drifts ~${this.driftFt.toFixed(0)} ft sideways`, tip: 'A gentle push. Usually fine outdoors — ball stays close to the launch pad.' };
+            if (dInches >= 28) {
+                this.chuteSignal = { icon: '🏆', color: 'text-green-400', label: 'Max size — perfect!', tip: 'Biggest chute = most drag = slowest fall. Always build 30".' };
+            } else if (dInches >= 20) {
+                this.chuteSignal = { icon: '✅', color: 'text-yellow-400', label: 'Good size', tip: `${30 - dInches}" more to go. The area jump from here to 30" is big.` };
+            } else if (dInches >= 12) {
+                this.chuteSignal = { icon: '⚠️', color: 'text-orange-400', label: 'Too small', tip: 'A lot of hang time left on the table. A 10" diameter increase = ~3× more area.' };
             } else {
-                const flag = this.driftFt > 50 ? '⚠️ May drift out of scoring zone!' : '';
-                this.windSignal = { icon: '💨', label: `High wind — drifts ~${this.driftFt.toFixed(0)} ft sideways`, tip: `Strong wind! Your ball will travel far sideways. ${flag} Consider a smaller, more stable chute in competition.` };
+                this.chuteSignal = { icon: '💀', color: 'text-red-400', label: 'Way too small', tip: 'Under 12" barely slows the fall. Not a parachute — a suggestion.' };
             }
 
-            // ── Chute signal ───────────────────────────────────────────
-            if (dIn >= 28) {
-                this.chuteSignal = { icon: '🏆', color: 'text-green-400', label: 'Max size — perfect!', tip: 'Biggest chute = most drag = slowest fall. Always use 30" if you can build it.' };
-            } else if (dIn >= 20) {
-                this.chuteSignal = { icon: '✅', color: 'text-yellow-400', label: 'Good size', tip: `You could gain ${30 - dIn} more inches of diameter. Try 30" — the area jump is huge.` };
-            } else if (dIn >= 12) {
-                this.chuteSignal = { icon: '⚠️', color: 'text-orange-400', label: 'Too small', tip: 'Leaving lots of hang time on the table. A 10" diameter increase = ~3× more area.' };
+            const ws = this.wind;
+            if (ws === 'calm') {
+                this.windSignal = { icon: '🌿', label: 'Calm — ideal conditions', tip: 'No drift. Ball lands directly below launch point.' };
+            } else if (ws === 'low') {
+                this.windSignal = { icon: '🌬️', label: `Low — drifts ~${this.driftFt.toFixed(0)} ft`, tip: 'A gentle push sideways. Usually stays near the launch pad.' };
             } else {
-                this.chuteSignal = { icon: '💀', color: 'text-red-400', label: 'Way too small', tip: 'Under 12" is barely slowing things down. It\'s more "slow the crash" than "parachute."' };
+                const warn = this.driftFt > 50 ? ' ⚠️ May drift out of scoring zone!' : '';
+                this.windSignal = { icon: '💨', label: `High — drifts ~${this.driftFt.toFixed(0)} ft`, tip: `Strong sideways push.${warn} Consider a smaller, stable chute in competition.` };
             }
         }
     };
