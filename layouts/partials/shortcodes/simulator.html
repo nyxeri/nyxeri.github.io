@@ -49,6 +49,8 @@
     .parachute-sim-wrapper button:hover:not(:disabled) { background-color: #3182ce; }
     .parachute-sim-wrapper button:disabled { background-color: #4a5568; cursor: not-allowed; }
     .parachute-sim-wrapper button.active { background-color: #38b2ac; }
+    /* Smaller wind-level buttons */
+    .parachute-sim-wrapper .wind-btn { padding: 5px 8px; font-size: 0.76rem; font-weight: 600; }
     .parachute-sim-wrapper .divider { border: none; border-top: 1px solid #4a5568; margin: 0; }
 
     /* ── Parameters ───────────────────────────────────────────── */
@@ -216,6 +218,16 @@
             </div>
         </div>
 
+        <!-- Wind level -->
+        <div>
+            <p class="section-label">Wind Conditions</p>
+            <div class="button-group">
+                <button id="btn-wind-calm" class="active wind-btn" onclick="simSetWind('calm')">🌬 Calm</button>
+                <button id="btn-wind-low"  class="wind-btn"        onclick="simSetWind('low')">💨 Low</button>
+                <button id="btn-wind-high" class="wind-btn"        onclick="simSetWind('high')">🌪 High</button>
+            </div>
+        </div>
+
         <hr class="divider">
 
         <!-- Parameters -->
@@ -371,8 +383,8 @@
             thrustScale: 1.25,
             ceilingM: 6.1,
             ppm: 15,
-            // Wind: very light indoor air currents
-            wind: { base: 0.0, gust: 0.12, turbulence: 0.008, label: 'calm' },
+            maxAltM: 13.7,     // ~45 ft visible ceiling for indoor
+            defaultWind: 'calm',
         },
         outdoor: {
             label: 'Outdoor Field',
@@ -382,11 +394,19 @@
             thrustScale: 0.80,
             ceilingM: null,
             ppm: 6,
-            // Wind: variable outdoor breeze (m/s rightward)
-            wind: { base: 1.8, gust: 1.2, turbulence: 0.02, label: 'breezy' },
+            maxAltM: 39.6,     // ~130 ft — cap view, 100 ft optimal line is prominent
+            defaultWind: 'low',
         },
     };
     let activeScenario = SCENARIOS.indoor;
+
+    // ── Wind levels (independent of scenario) ───────────────────
+    const WIND_LEVELS = {
+        calm: { base: 0.0, gust: 0.08, turbulence: 0.003 },  // still air
+        low:  { base: 1.0, gust: 0.5,  turbulence: 0.012 },  // light breeze ~2-4 mph
+        high: { base: 3.5, gust: 1.8,  turbulence: 0.030 },  // strong wind ~8-12 mph
+    };
+    let currentWindLevel = 'calm';
 
     window.simSetScenario = function(key) {
         activeScenario = SCENARIOS[key];
@@ -407,7 +427,17 @@
             : 'More water = longer burn, but heavier rocket 💧';
         document.getElementById('btn-indoor').classList.toggle('active',  key === 'indoor');
         document.getElementById('btn-outdoor').classList.toggle('active', key === 'outdoor');
+        simSetWind(activeScenario.defaultWind);
         reset();
+    };
+
+    window.simSetWind = function(level) {
+        currentWindLevel = level;
+        ['calm','low','high'].forEach(l => {
+            document.getElementById('btn-wind-' + l).classList.toggle('active', l === level);
+        });
+        // Reset wind state so next launch starts fresh
+        windX = 0;
     };
 
     // ── Physics constants ───────────────────────────────────────
@@ -578,32 +608,90 @@
         ctx.fillText('CEILING ~' + ftStr(cM), canvas.width-150, cy-4);
     }
 
+    // ── Zone-coloured altitude label colour ─────────────────────
+    function altLabelColor(altFt) {
+        if (altFt <= 20)  return 'rgba(74,222,128,0.95)';   // green  — safe indoor zone
+        if (altFt <= 100) return 'rgba(147,197,253,0.95)';  // sky blue — working range
+        return 'rgba(251,191,36,0.95)';                      // gold   — above optimal
+    }
+
+    // ── 100 ft optimal-max reference line ───────────────────────
+    function draw100ftLine(cameraY) {
+        const PPM    = activeScenario.ppm;
+        const lineY  = canvas.height - GROUND_OFFSET - (30.48 * PPM) + cameraY;
+        if (lineY < 0 || lineY > canvas.height) return;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251,191,36,0.6)';
+        ctx.lineWidth   = 1.5; ctx.setLineDash([7, 4]);
+        ctx.beginPath(); ctx.moveTo(0, lineY); ctx.lineTo(canvas.width, lineY); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = 'bold 11px monospace'; ctx.fillStyle = 'rgba(251,191,36,0.9)';
+        ctx.fillText('OPTIMAL MAX  100 ft', 8, lineY - 5);
+        ctx.restore();
+    }
+
+    // ── Physics formula panel (top-right) ───────────────────────
+    function drawFormulaPanel() {
+        const chuteInches = parseFloat(ui.chute.value);
+        const A   = Math.PI * Math.pow((chuteInches * 0.0254) / 2, 2);
+        const vt  = Math.sqrt(2 * M_PAYLOAD * GRAVITY / (RHO * 1.5 * A));
+        const vtFt = (vt * 3.28084).toFixed(1);
+        const aFt2 = (A * 10.764).toFixed(2);
+        const tEst = peakAlt > 0 ? (peakAlt / vt).toFixed(1) + ' s' : '—';
+
+        const lines = [
+            { t: 'PARACHUTE PHYSICS',                             c: 'rgba(203,213,225,1)'    },
+            { t: 'v\u209C = \u221A(2mg / \u03C1\u00B7Cd\u00B7A)', c: 'rgba(167,139,250,0.95)' },
+            { t: `A  = \u03C0(d/2)\u00B2 = ${aFt2} ft\u00B2`,    c: 'rgba(99,179,237,0.9)'   },
+            { t: `v\u209C = ${vtFt} ft/s`,                        c: 'rgba(99,179,237,0.9)'   },
+            { t: `t \u2248 h / v\u209C = ${tEst}`,                c: peakAlt > 0 ? 'rgba(74,222,128,0.95)' : 'rgba(99,179,237,0.9)' },
+        ];
+
+        const pH = 8, lH = 15, pW = 196, panH = lines.length * lH + pH * 2;
+        const px = canvas.width - pW - 10, py = 10;
+        ctx.save();
+        ctx.fillStyle = 'rgba(10,16,30,0.80)'; ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.lineWidth = 1;
+        ctx.fillRect(px, py, pW, panH); ctx.strokeRect(px, py, pW, panH);
+        lines.forEach((l, i) => {
+            ctx.font = i === 0 ? 'bold 10px monospace' : '10px monospace';
+            ctx.fillStyle = l.c;
+            ctx.fillText(l.t, px + 10, py + pH + (i + 0.85) * lH);
+        });
+        ctx.restore();
+    }
+
     function render() {
         const PPM     = activeScenario.ppm;
         const maxY    = Math.max(rocket.y, payload.deployed ? payload.y : 0);
-        const cameraY = Math.max(0, maxY * PPM - canvas.height * 0.45);
+        // Cap camera to maxAltM — keeps focus on the working altitude range
+        const cappedY = Math.min(maxY, activeScenario.maxAltM);
+        const cameraY = Math.max(0, cappedY * PPM - canvas.height * 0.45);
 
         ctx.fillStyle = skyGradient(cameraY);
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         drawStars(cameraY);
-        cloudDefs.forEach(c => drawCloud(c.fx * canvas.width, c.fy + cameraY*0.3, c.r));
+        cloudDefs.forEach(c => drawCloud(c.fx * canvas.width, c.fy + cameraY * 0.3, c.r));
         drawWindIndicator();
 
-        // altitude grid
-        const gridStep = PPM >= 12 ? 5 : 10;
-        ctx.lineWidth = 1; ctx.font = '11px monospace';
-        for (let alt = 0; alt <= 300; alt += gridStep) {
-            const drawY = canvas.height - GROUND_OFFSET - (alt*PPM) + cameraY;
+        // ── Altitude grid: ft-based, zone-coloured labels ───────
+        const gridStepFt = PPM >= 12 ? 5 : 10;
+        const maxAltFt   = Math.round(activeScenario.maxAltM * 3.28084);
+        ctx.lineWidth = 1; ctx.font = 'bold 11px monospace';
+        for (let altFt = 0; altFt <= maxAltFt; altFt += gridStepFt) {
+            const drawY = canvas.height - GROUND_OFFSET - (altFt / 3.28084 * PPM) + cameraY;
             if (drawY < 0 || drawY > canvas.height) continue;
-            ctx.strokeStyle = 'rgba(51,65,85,0.6)';
-            ctx.beginPath(); ctx.moveTo(0,drawY); ctx.lineTo(canvas.width,drawY); ctx.stroke();
-            ctx.fillStyle = 'rgba(100,116,139,0.8)';
-            ctx.fillText((alt * 3.28084).toFixed(0) + ' ft', 8, drawY-3);
+            ctx.strokeStyle = (altFt === 20 || altFt === 100)
+                ? 'rgba(100,116,139,0.5)' : 'rgba(51,65,85,0.4)';
+            ctx.beginPath(); ctx.moveTo(0, drawY); ctx.lineTo(canvas.width, drawY); ctx.stroke();
+            ctx.fillStyle = altLabelColor(altFt);
+            ctx.fillText(altFt + ' ft', 8, drawY - 4);
         }
 
+        draw100ftLine(cameraY);
         drawPeakMarker(cameraY);
         drawCeilingLine(cameraY);
+        drawFormulaPanel();
 
         // ground
         const groundY = canvas.height - GROUND_OFFSET + cameraY;
@@ -618,7 +706,7 @@
         drawBottle(padX, rDrawY);
         if (rocket.phase === 'thrust') drawFlames(padX, rDrawY);
 
-        // payload (position offset by wind drift)
+        // payload (drifts with wind)
         if (payload.deployed) {
             const pDrawX = padX + payload.x * PPM;
             const pDrawY = canvas.height - GROUND_OFFSET - (payload.y * PPM) + cameraY;
@@ -744,8 +832,8 @@
             const chuteM      = chuteInches * 0.0254;
             const area        = Math.PI * Math.pow(chuteM / 2, 2);
 
-            // Evolve wind: smooth random walk around scenario base
-            const ws = activeScenario.wind;
+            // Evolve wind: smooth random walk around selected wind level
+            const ws = WIND_LEVELS[currentWindLevel];
             windX = windX * 0.97
                   + ws.base    * 0.03
                   + (Math.random() - 0.5) * ws.gust * 0.06;
