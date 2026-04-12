@@ -1,34 +1,53 @@
 {{define "main"}}
-<article>
-  <header class="mb-4 bg-primary-600">
-    <span class="py-96">
-      <h1 class="py-16 text-5xl font-black text-center text-white capitalize">
-        {{ .Title }}
-      </h1>
-    </span>
-  </header>
-  <div class="mx-auto mt-8 mb-2 max-w-5xl">
-    <div class="px-6">
-      {{ with .Params.featured_image }}
-      {{ with resources.Get . }}
-      {{ $small := (.Resize "400x webp q80").RelPermalink }}
-      {{ $medium := (.Resize "550x webp q80").RelPermalink }}
-      {{ $large := (.Resize "900x webp q80").RelPermalink }}
-      {{ $featuredimage := (.Resize "1500x webp q80").RelPermalink }}
-      <img src="{{ $featuredimage }}" srcset="
-        {{- with $small -}}, {{.}} 400w{{- end -}}
-        {{- with $medium -}}, {{.}} 550w{{- end -}}
-        {{- with $large -}}, {{.}} 768w{{- end -}}
-        {{- with $featuredimage -}}, {{.}} 1100w{{- end -}}"
-           class="object-fill overflow-hidden rounded-lg ring-4 shadow-lg ring-zinc-300/40 dark:ring-gray-900/40 shadow-neutral-100/20 dark:shadow-neutral-800/40"
-           width="100%" alt="{{ .Params.title }}" />
-      {{ end }}
-      {{ end }}
+<main class="min-h-screen bg-gray-950 text-white">
+
+    <!-- Post header -->
+    <div class="bg-gray-900 border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-6 py-10">
+            <a href="/posts/" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white mb-6 transition-colors">
+                ← All guides
+            </a>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-500/15 border border-blue-400/25 rounded-full text-xs text-blue-300 font-semibold tracking-wide mb-4">
+                🏆 Science Olympiad 2026
+            </div>
+            <h1 class="text-3xl md:text-4xl font-black tracking-tight text-white mb-4 leading-tight">
+                {{ .Title }}
+            </h1>
+            {{ with .Params.description }}
+            <p class="text-gray-400 text-lg leading-relaxed max-w-2xl mb-4">{{ . }}</p>
+            {{ end }}
+            <div class="flex items-center gap-3 text-sm text-gray-500">
+                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                <span>·</span>
+                <span>{{ math.Round (div (countwords .Content) 220.0) }} min read</span>
+            </div>
+        </div>
     </div>
-  </div>
-  <!-- " {{.Content}}" pulls from the markdown content of the corresponding _index.md -->
-  <div class="px-6 pt-6 pb-16 mx-auto prose prose-h1:text-2xl dark:text-white">
-    {{.Content}}
-  </div>
-</article>
+
+    <!-- Post content -->
+    <div class="max-w-4xl mx-auto px-6 py-10">
+        <div class="prose prose-invert prose-lg max-w-none
+            prose-headings:font-black prose-headings:tracking-tight
+            prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl
+            prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
+            prose-code:bg-gray-800 prose-code:text-green-300 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm
+            prose-pre:bg-gray-900 prose-pre:border prose-pre:border-gray-700 prose-pre:rounded-xl
+            prose-blockquote:border-blue-400 prose-blockquote:bg-blue-500/5 prose-blockquote:rounded-r-lg
+            prose-table:text-sm prose-th:bg-gray-800 prose-td:border-gray-700 prose-th:border-gray-700
+            prose-strong:text-white prose-em:text-gray-300
+            prose-hr:border-gray-700">
+            {{.Content}}
+        </div>
+
+        <!-- Footer nav -->
+        <div class="mt-12 pt-8 border-t border-gray-800 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+            <a href="/posts/" class="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors text-sm">
+                ← Back to all guides
+            </a>
+            <a href="/" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg transition-colors">
+                🚀 Open Simulator
+            </a>
+        </div>
+    </div>
+</main>
 {{end}}

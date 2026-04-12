@@ -1,22 +1,74 @@
 {{ define "main" }}
-<main>
-    <article>
-        <header class="mb-4 bg-primary-600">
-            <span class="py-96">
-                <h1 class="py-16 text-5xl font-black text-center text-white capitalize">
+<main class="min-h-screen bg-gray-950 text-white">
+
+    <!-- Hero header with rocket image -->
+    <div class="relative overflow-hidden bg-gray-900 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <a href="/" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white mb-4 transition-colors">
+                    ← Back to Simulator
+                </a>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-500/15 border border-blue-400/25 rounded-full text-xs text-blue-300 font-semibold tracking-wide mb-3">
+                    🏆 Science Olympiad 2026
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white mb-3">
                     {{ .Title }}
                 </h1>
-            </span>
-        </header>
-        {{ with .Content }}
-        <div class="px-6 mx-auto mt-6 max-w-3xl prose dark:text-white">
-            {{- . -}}
+                <p class="text-gray-400 text-lg leading-relaxed max-w-xl">
+                    Real physics. Real experiments. Kid-friendly explanations. 🚀
+                </p>
+            </div>
+            <div class="flex-shrink-0">
+                {{ $rocketImage := resources.Get "images/global/rocket.png" }}
+                {{ if $rocketImage }}
+                    <img src="{{ $rocketImage.RelPermalink }}" alt="Water Rocket" class="w-40 md:w-56 h-auto drop-shadow-2xl" />
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
+    {{ with .Content }}
+    <div class="max-w-6xl mx-auto px-6 mt-8 prose prose-invert">
+        {{- . -}}
+    </div>
+    {{ end }}
+
+    <!-- Posts grid -->
+    <div class="max-w-6xl mx-auto px-6 py-10">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {{ range .Paginator.Pages }}
+            <a href="{{ .Permalink }}" class="group flex flex-col bg-gray-900 rounded-xl border border-gray-800 overflow-hidden hover:border-blue-500/50 transition-all hover:shadow-lg hover:shadow-blue-500/10">
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                        <span>·</span>
+                        <span>{{ math.Round (div (countwords .Content) 220.0) }} min read</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-white group-hover:text-blue-300 transition-colors mb-2 leading-snug">
+                        {{ .Title }}
+                    </h2>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-1">
+                        {{ with .Params.description }}{{ . }}{{ else }}{{ .Params.summary }}{{ end }}
+                    </p>
+                    <div class="mt-4 flex items-center gap-1 text-blue-400 text-sm font-medium">
+                        Read guide <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
+                    </div>
+                </div>
+            </a>
+            {{ end }}
+        </div>
+
+        {{ $paginator := .Paginator }}
+        {{ if gt $paginator.TotalPages 1 }}
+        <div class="flex justify-center gap-2 mt-12">
+            {{ if $paginator.HasPrev }}
+            <a href="{{ $paginator.Prev.URL }}" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm text-gray-300 transition-colors">← Previous</a>
+            {{ end }}
+            {{ if $paginator.HasNext }}
+            <a href="{{ $paginator.Next.URL }}" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm text-gray-300 transition-colors">Next →</a>
+            {{ end }}
         </div>
         {{ end }}
-        {{ partial "posts-template.html" . }}
-    </article>
-    <div class="mx-auto my-16 max-w-4xl">
-        {{ partial "pagination" . }}
     </div>
 </main>
 {{ end }}
