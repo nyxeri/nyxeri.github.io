@@ -19,9 +19,9 @@
                 </p>
             </div>
             <div class="flex-shrink-0">
-                {{ $rocketImage := resources.Get "images/global/rocket.png" }}
-                {{ if $rocketImage }}
-                    <img src="{{ $rocketImage.RelPermalink }}" alt="Water Rocket" class="w-40 md:w-56 h-auto drop-shadow-2xl" />
+                {{ $icon := resources.Get "images/global/icon.gif" }}
+                {{ if $icon }}
+                    <img src="{{ $icon.RelPermalink }}" alt="Rocket" class="w-40 md:w-56 h-auto drop-shadow-2xl" />
                 {{ end }}
             </div>
         </div>
